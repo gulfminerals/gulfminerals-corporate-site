@@ -1,0 +1,27 @@
+{
+  "buildCommand": "prisma generate && next build",
+  "devCommand": "next dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "regions": ["iad1"],
+  "env": {
+    "DATABASE_URL": "@database-url",
+    "APP_URL": "@app-url",
+    "APP_NAME": "@app-name",
+    "SESSION_SECRET": "@session-secret",
+    "ADMIN_NAME": "@admin-name",
+    "ADMIN_EMAIL": "@admin-email",
+    "ADMIN_PASSWORD": "@admin-password",
+    "SMTP_HOST": "@smtp-host",
+    "SMTP_PORT": "@smtp-port",
+    "SMTP_SECURE": "@smtp-secure",
+    "SMTP_USER": "@smtp-user",
+    "SMTP_PASSWORD": "@smtp-password",
+    "SMTP_FROM": "@smtp-from",
+    "SALES_EMAIL": "@sales-email",
+    "SUPPORT_EMAIL": "@support-email",
+    "CONTACT_PHONE": "@contact-phone",
+    "CONTACT_EMAIL": "@contact-email",
+    "CONTACT_WEBSITE": "@contact-website"
+  }
+}

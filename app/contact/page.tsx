@@ -37,8 +37,8 @@ export default function ContactPage() {
                 <p>
                   <strong>Email:</strong> {siteConfig.contact.email}
                 </p>
-                <a className="btn sm" href="/rfq" style={{ marginTop: "auto" }}>
-                  Request a Quotation
+                <a className="btn sm" href="/quote" style={{ marginTop: "auto" }}>
+                  Request a Quote
                 </a>
               </div>
 
@@ -55,15 +55,15 @@ export default function ContactPage() {
               </div>
 
               <div className="card">
-                <div className="eyebrow">Producers &amp; Exporters</div>
-                <h3>Supplier Onboarding</h3>
-                <p>Submit your company profile, commodities, and origin port capabilities.</p>
+                <div className="eyebrow">Product Catalogue</div>
+                <h3>Minerals &amp; Commodities</h3>
+                <p>Browse our core minerals and illustrative specification parameters.</p>
                 <a
                   className="btn sm secondary"
-                  href="/suppliers/register"
+                  href="/products"
                   style={{ marginTop: "auto" }}
                 >
-                  Supplier Registration
+                  Explore Products
                 </a>
               </div>
             </div>

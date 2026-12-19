@@ -76,9 +76,9 @@ export default async function ProductDetailPage({
             <div className="actions">
               <a
                 className="btn"
-                href={`/rfq?product=${encodeURIComponent(product.name)}`}
+                href={`/quote?product=${encodeURIComponent(product.name)}`}
               >
-                Request Quotation for {product.name}
+                Request Quote for {product.name}
               </a>
               <a
                 className="btn ghost-light"
@@ -233,9 +233,9 @@ export default async function ProductDetailPage({
               </div>
               <a
                 className="btn"
-                href={`/rfq?product=${encodeURIComponent(product.name)}`}
+                href={`/quote?product=${encodeURIComponent(product.name)}`}
               >
-                Submit {product.name} RFQ
+                Request {product.name} Quote
               </a>
             </div>
           </div>

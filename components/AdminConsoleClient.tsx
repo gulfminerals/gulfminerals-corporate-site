@@ -647,7 +647,14 @@ export default function AdminConsoleClient({
                     <td>{r.destination}</td>
                     <td>{r.assignedToId ? staffNameMap.get(r.assignedToId) || "Assigned" : "Unassigned"}</td>
                     <td>{r.quotedAmount ? `${r.currency || "USD"} ${r.quotedAmount}` : "—"}</td>
-                    <td><span className={`pill ${r.status}`}>{r.status}</span></td>
+                    <td>
+                      <span className={`pill ${r.status}`}>{r.status}</span>
+                      {r.internalNotes?.includes("[Notification Alert]") && (
+                        <div style={{ fontSize: 11, color: "var(--danger-text)", marginTop: 4 }}>
+                          Email Alert
+                        </div>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

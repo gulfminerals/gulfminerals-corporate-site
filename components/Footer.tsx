@@ -32,18 +32,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4>Company &amp; Trade</h4>
+            <h4>Company</h4>
             <div className="footer-links">
+              <a href="/">Home</a>
+              <a href="/products">Products</a>
               <a href="/about">About Gulf Minerals</a>
-              <a href="/sourcing">Sourcing &amp; Procurement</a>
-              <a href="/trading">International Trading</a>
-              <a href="/logistics">Logistics &amp; Shipping</a>
-              <a href="/quality-assurance">Quality &amp; Documentation</a>
-              <a href="/industries">Industries Served</a>
-              <a href="/suppliers/register">Supplier Registration</a>
-              <a href="/rfq">Request a Quotation</a>
-              <a href="/support">Customer Support</a>
               <a href="/contact">Contact</a>
+              <a href="/quote">Request a Quote</a>
             </div>
           </div>
 

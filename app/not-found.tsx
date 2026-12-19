@@ -16,8 +16,8 @@ export default function NotFound() {
           <a className="btn" href="/">
             Return Home
           </a>
-          <a className="btn secondary" href="/rfq">
-            Request a Quotation
+          <a className="btn secondary" href="/quote">
+            Request a Quote
           </a>
         </div>
       </main>

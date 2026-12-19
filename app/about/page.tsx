@@ -69,8 +69,8 @@ export default function AboutPage() {
                 demand — our team coordinates supplier verification, documentation, and freight.
               </p>
               <div className="actions">
-                <a className="btn" href="/rfq">
-                  Submit Bulk RFQ
+                <a className="btn" href="/quote">
+                  Request a Quote
                 </a>
                 <a className="btn secondary" href="/products">
                   View Commodity Portfolio

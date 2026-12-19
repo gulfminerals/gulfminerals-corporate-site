@@ -77,7 +77,7 @@ export default function ProductsCatalog({ products }: { products: CatalogProduct
                 </a>
                 <a
                   className="btn sm"
-                  href={`/rfq?product=${encodeURIComponent(product.name)}`}
+                  href={`/quote?product=${encodeURIComponent(product.name)}`}
                 >
                   Request Quote
                 </a>

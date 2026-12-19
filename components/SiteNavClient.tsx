@@ -44,20 +44,14 @@ export default function SiteNavClient({
           </a>
 
           <div className="navlinks">
+            <a href="/" className={pathname === "/" ? "active" : ""}>
+              Home
+            </a>
             <a href="/products" className={pathname?.startsWith("/products") ? "active" : ""}>
-              Commodities
+              Products
             </a>
             <a href="/about" className={pathname === "/about" ? "active" : ""}>
               About
-            </a>
-            <a href="/sourcing" className={pathname === "/sourcing" ? "active" : ""}>
-              Sourcing
-            </a>
-            <a href="/logistics" className={pathname === "/logistics" ? "active" : ""}>
-              Logistics
-            </a>
-            <a href="/quality-assurance" className={pathname === "/quality-assurance" ? "active" : ""}>
-              Quality
             </a>
             <a href="/contact" className={pathname === "/contact" ? "active" : ""}>
               Contact
@@ -67,35 +61,24 @@ export default function SiteNavClient({
                 href={isStaff ? "/admin" : "/dashboard"}
                 className={pathname === "/dashboard" || pathname === "/admin" ? "active" : ""}
               >
-                {isStaff ? "Operations" : "Buyer Portal"}
+                {isStaff ? "Operations" : "Dashboard"}
               </a>
             )}
           </div>
 
           <div className="nav-actions">
-            {user ? (
-              <>
-                <a className="btn sm secondary" href={isStaff ? "/admin" : "/dashboard"}>
-                  {user.name.split(" ")[0]}
-                </a>
-                <button
-                  type="button"
-                  className="btn sm secondary"
-                  onClick={handleLogout}
-                  disabled={signingOut}
-                >
-                  {signingOut ? "Signing out..." : "Sign out"}
-                </button>
-              </>
-            ) : (
-              <>
-                <a className="btn sm secondary" href="/login">
-                  Sign in
-                </a>
-              </>
+            {user && (
+              <button
+                type="button"
+                className="btn sm secondary"
+                onClick={handleLogout}
+                disabled={signingOut}
+              >
+                {signingOut ? "Signing out..." : "Sign out"}
+              </button>
             )}
-            <a className="btn sm" href="/rfq">
-              Request Quote
+            <a className="btn sm" href="/quote">
+              Request a Quote
             </a>
           </div>
 
@@ -111,43 +94,25 @@ export default function SiteNavClient({
         </nav>
 
         <div className={`mobile-menu ${open ? "open" : ""}`}>
+          <a href="/" onClick={() => setOpen(false)}>
+            Home
+          </a>
           <a href="/products" onClick={() => setOpen(false)}>
-            Commodities
+            Products
           </a>
           <a href="/about" onClick={() => setOpen(false)}>
-            About Gulf Minerals
-          </a>
-          <a href="/sourcing" onClick={() => setOpen(false)}>
-            Sourcing &amp; Procurement
-          </a>
-          <a href="/trading" onClick={() => setOpen(false)}>
-            International Trading
-          </a>
-          <a href="/logistics" onClick={() => setOpen(false)}>
-            Logistics &amp; Shipping
-          </a>
-          <a href="/quality-assurance" onClick={() => setOpen(false)}>
-            Quality Assurance
-          </a>
-          <a href="/industries" onClick={() => setOpen(false)}>
-            Industries Served
-          </a>
-          <a href="/suppliers/register" onClick={() => setOpen(false)}>
-            Supplier Registration
-          </a>
-          <a href="/rfq" onClick={() => setOpen(false)}>
-            Request a Quote
-          </a>
-          <a href="/support" onClick={() => setOpen(false)}>
-            Support
+            About
           </a>
           <a href="/contact" onClick={() => setOpen(false)}>
             Contact
           </a>
-          {user ? (
+          <a href="/quote" onClick={() => setOpen(false)}>
+            Request a Quote
+          </a>
+          {user && (
             <>
               <a href={isStaff ? "/admin" : "/dashboard"} onClick={() => setOpen(false)}>
-                {isStaff ? "Operations Console" : "Buyer Portal"}
+                {isStaff ? "Operations Console" : "Dashboard"}
               </a>
               <button
                 type="button"
@@ -158,15 +123,6 @@ export default function SiteNavClient({
                 {signingOut ? "Signing out..." : "Sign out"}
               </button>
             </>
-          ) : (
-            <div style={{ display: "flex", gap: 10 }}>
-              <a className="btn sm secondary" href="/login" onClick={() => setOpen(false)}>
-                Sign in
-              </a>
-              <a className="btn sm" href="/register" onClick={() => setOpen(false)}>
-                Register
-              </a>
-            </div>
           )}
         </div>
       </div>

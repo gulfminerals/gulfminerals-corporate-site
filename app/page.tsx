@@ -73,14 +73,11 @@ export default async function HomePage() {
               arranged for UAE and international buyers.
             </p>
             <div className="actions">
-              <a className="btn" href="/rfq">
-                Request a Bulk Quotation
+              <a className="btn" href="/quote">
+                Request a Quote
               </a>
               <a className="btn ghost-light" href="/products">
-                Explore Commodities
-              </a>
-              <a className="btn ghost-light" href="/suppliers/register">
-                Supplier Registration
+                Explore Products
               </a>
             </div>
 
@@ -207,7 +204,7 @@ export default async function HomePage() {
                       </a>
                       <a
                         className="btn sm"
-                        href={`/rfq?product=${encodeURIComponent(product.name)}`}
+                        href={`/quote?product=${encodeURIComponent(product.name)}`}
                       >
                         Request Quote
                       </a>
@@ -282,11 +279,11 @@ export default async function HomePage() {
                 </p>
               </div>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-                <a className="btn" href="/rfq">
-                  Submit RFQ
+                <a className="btn" href="/quote">
+                  Request a Quote
                 </a>
-                <a className="btn ghost-light" href="/quality-assurance">
-                  Quality &amp; Documentation
+                <a className="btn ghost-light" href="/contact">
+                  Contact Sales
                 </a>
               </div>
             </div>

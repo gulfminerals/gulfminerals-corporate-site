@@ -2,13 +2,14 @@ import { z } from "zod";
 
 export const rfqSchema = z.object({
   businessUnit: z.string().trim().min(2).max(80).default("Gulf Minerals"),
-  enquiryType: z.string().trim().min(2).max(80),
+  enquiryType: z.string().trim().min(2).max(80).default("Bulk Quotation"),
   product: z.string().trim().min(2, "Please specify the product or commodity.").max(180),
   specifications: z
     .string()
     .trim()
-    .min(5, "Please provide technical specifications, grade, size, or packing details.")
-    .max(5000),
+    .max(5000)
+    .optional()
+    .default(""),
   quantity: z.string().trim().min(1, "Please specify the quantity or tonnage.").max(100),
   destination: z.string().trim().min(2, "Please specify the destination or discharge port.").max(180),
   loadingPort: z.string().trim().max(120).optional().default(""),
@@ -21,6 +22,7 @@ export const rfqSchema = z.object({
   contactEmail: z.string().trim().email("Please enter a valid business email.").max(180),
   contactPhone: z.string().trim().max(50).optional().default(""),
   company: z.string().trim().max(180).optional().default(""),
+  source: z.enum(["simple_quote", "advanced_rfq"]).optional().default("advanced_rfq"),
   website: z.string().max(0).optional().default(""),
 });
 

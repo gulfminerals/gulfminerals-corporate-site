@@ -58,7 +58,7 @@ export default function IndustriesPage() {
                   <span className="category-tag">{s.commodities}</span>
                   <h3>{s.title}</h3>
                   <p>{s.detail}</p>
-                  <a className="card-link" href="/rfq">
+                  <a className="card-link" href="/quote">
                     Request sector quotation &rarr;
                   </a>
                 </article>

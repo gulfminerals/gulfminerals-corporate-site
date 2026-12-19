@@ -45,8 +45,10 @@ describe("Phase 1 RFQ & Quote Service", () => {
       {
         source: "simple_quote",
         product: "Chromite",
-        quantity: "5,000 MT",
-        destination: "Jebel Ali Port, UAE",
+        grade: "Industrial",
+        quantity: "100–500 MT",
+        purchaseFrequency: "One-time purchase",
+        destination: "United Arab Emirates",
         company: "Gulf Steel LLC",
         contactName: "Tariq Al Mansoor",
         contactEmail: "tariq@gulfsteel.example",
@@ -66,6 +68,9 @@ describe("Phase 1 RFQ & Quote Service", () => {
     assert.equal(auditLogs[1].action, "RFQ_EMAIL_STATUS");
     assert.equal(auditLogs[1].metadata?.customerEmailSent, true);
     assert.equal(auditLogs[1].metadata?.salesEmailSent, true);
+    assert.equal(auditLogs[1].metadata?.grade, undefined);
+    assert.equal(auditLogs[0].metadata?.grade, "Industrial");
+    assert.equal(auditLogs[0].metadata?.purchaseFrequency, "One-time purchase");
   });
 
   it("saves the RFQ and returns a reference even when SMTP throws, without leaking internal errors", async () => {

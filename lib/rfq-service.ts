@@ -96,7 +96,7 @@ export async function processRfqSubmission(
     };
   }
 
-  const { website: _honeypot, source, ...d } = parsed.data;
+  const { website: _honeypot, source, grade, purchaseFrequency, ...d } = parsed.data;
   void _honeypot;
 
   if (source === "advanced_rfq" && d.specifications.trim().length < 5) {
@@ -108,8 +108,14 @@ export async function processRfqSubmission(
     };
   }
 
+  const summaryParts = [
+    grade ? `Grade / Specification: ${grade}` : null,
+    purchaseFrequency ? `Purchase Frequency: ${purchaseFrequency}` : null,
+    d.specifications.trim() || null,
+  ].filter(Boolean);
+
   const resolvedSpecifications =
-    d.specifications.trim() ||
+    summaryParts.join(" | ") ||
     d.message.trim() ||
     "Standard commercial quotation enquiry (submitted via /quote).";
 
@@ -128,7 +134,14 @@ export async function processRfqSubmission(
     action: "RFQ_CREATED",
     entity: "Rfq",
     entityId: row.id,
-    metadata: { reference, product: d.product, destination: d.destination, source },
+    metadata: {
+      reference,
+      product: d.product,
+      grade: grade || null,
+      purchaseFrequency: purchaseFrequency || null,
+      destination: d.destination,
+      source,
+    },
   });
 
   // 2. Attempt customer acknowledgement and sales notification
@@ -139,10 +152,12 @@ export async function processRfqSubmission(
      <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">
        <tr><td style="padding:6px 0;color:#64748B;">Reference</td><td style="padding:6px 0;font-weight:bold;">${escapeHtml(reference)}</td></tr>
        <tr><td style="padding:6px 0;color:#64748B;">Product</td><td style="padding:6px 0;">${escapeHtml(d.product)}</td></tr>
+       ${grade ? `<tr><td style="padding:6px 0;color:#64748B;">Grade</td><td style="padding:6px 0;">${escapeHtml(grade)}</td></tr>` : ""}
        <tr><td style="padding:6px 0;color:#64748B;">Quantity</td><td style="padding:6px 0;">${escapeHtml(d.quantity)}</td></tr>
+       ${purchaseFrequency ? `<tr><td style="padding:6px 0;color:#64748B;">Purchase Frequency</td><td style="padding:6px 0;">${escapeHtml(purchaseFrequency)}</td></tr>` : ""}
        <tr><td style="padding:6px 0;color:#64748B;">Destination</td><td style="padding:6px 0;">${escapeHtml(d.destination)}</td></tr>
      </table>
-     <p>Our sales team will review your request and follow up directly.</p>`
+     <p>Our sales team has received your enquiry and will review availability and follow up with you directly.</p>`
   );
 
   const internalHtml = renderEmailTemplate(
@@ -150,7 +165,8 @@ export async function processRfqSubmission(
     `<p><strong>Source:</strong> ${escapeHtml(source)}</p>
      <p><strong>Contact:</strong> ${escapeHtml(d.contactName)} (${escapeHtml(d.contactEmail)})</p>
      <p><strong>Company:</strong> ${escapeHtml(d.company || "N/A")} &bull; <strong>Phone:</strong> ${escapeHtml(d.contactPhone || "N/A")}</p>
-     <p><strong>Product:</strong> ${escapeHtml(d.product)} &bull; <strong>Quantity:</strong> ${escapeHtml(d.quantity)}</p>
+     <p><strong>Product:</strong> ${escapeHtml(d.product)} &bull; <strong>Grade:</strong> ${escapeHtml(grade || "Not specified")}</p>
+     <p><strong>Quantity:</strong> ${escapeHtml(d.quantity)} &bull; <strong>Purchase Frequency:</strong> ${escapeHtml(purchaseFrequency || "Not specified")}</p>
      <p><strong>Destination:</strong> ${escapeHtml(d.destination)}</p>
      <p><strong>Details / Specifications:</strong><br/>${escapeHtml(resolvedSpecifications).replace(/\n/g, "<br/>")}</p>
      ${d.message ? `<p><strong>Message:</strong><br/>${escapeHtml(d.message).replace(/\n/g, "<br/>")}</p>` : ""}`

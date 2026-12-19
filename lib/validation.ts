@@ -4,6 +4,8 @@ export const rfqSchema = z.object({
   businessUnit: z.string().trim().min(2).max(80).default("Gulf Minerals"),
   enquiryType: z.string().trim().min(2).max(80).default("Bulk Quotation"),
   product: z.string().trim().min(2, "Please specify the product or commodity.").max(180),
+  grade: z.string().trim().max(120).optional().default(""),
+  purchaseFrequency: z.string().trim().max(120).optional().default(""),
   specifications: z
     .string()
     .trim()

@@ -6,9 +6,9 @@ export const siteConfig = {
   url: process.env.APP_URL || "http://localhost:3000",
   contact: {
     phone: process.env.CONTACT_PHONE || "+971 4 000 0000",
-    email: process.env.CONTACT_EMAIL || "info@gulfminerals.com",
-    salesEmail: process.env.SALES_EMAIL || process.env.CONTACT_EMAIL || "sales@gulfminerals.com",
-    supportEmail: process.env.SUPPORT_EMAIL || "support@gulfminerals.com",
+    email: process.env.CONTACT_EMAIL || "info@gulfminerals.net",
+    salesEmail: process.env.SALES_EMAIL || process.env.CONTACT_EMAIL || "sales@gulfminerals.net",
+    supportEmail: process.env.SUPPORT_EMAIL || "support@gulfminerals.net",
     website: process.env.CONTACT_WEBSITE || "gulfminerals.net",
     location: "Dubai, United Arab Emirates",
   },

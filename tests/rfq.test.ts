@@ -30,7 +30,7 @@ function createMockDeps(
         auditLogs.push({ action: entry.action, metadata: entry.metadata });
       },
       sendEmail: sendImpl,
-      salesRecipient: "sales@gulfminerals.com",
+      salesRecipient: "sales@gulfminerals.net",
     },
   };
 }

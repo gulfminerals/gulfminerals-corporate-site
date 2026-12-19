@@ -1,0 +1,272 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  SALES
+  SUPPORT
+  CUSTOMER
+}
+
+enum LeadStatus {
+  NEW
+  QUALIFIED
+  QUOTED
+  NEGOTIATION
+  WON
+  LOST
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_CUSTOMER
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum SupplierStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum SpecDataSource {
+  ILLUSTRATIVE_EXAMPLE
+  VERIFIED_SUPPLIER
+}
+
+enum DocumentType {
+  ASSAY_REPORT
+  COA
+  TECHNICAL_SPEC
+  PURCHASE_REQUIREMENT
+  QUOTATION_PDF
+  OTHER
+}
+
+enum OrderStatus {
+  CONFIRMED
+  SOURCING
+  LOADING
+  IN_TRANSIT
+  CUSTOMS_CLEARANCE
+  DELIVERED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  company      String?
+  phone        String?
+  role         UserRole @default(CUSTOMER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  rfqs         Rfq[]    @relation("CustomerRfqs")
+  assignedRfqs Rfq[]    @relation("AssignedRfqs")
+  tickets      Ticket[] @relation("CustomerTickets")
+  assignedTickets Ticket[] @relation("AssignedTickets")
+  orders       Order[]
+  documents    Document[]
+}
+
+model Product {
+  id               String                 @id @default(cuid())
+  slug             String                 @unique
+  name             String
+  formula          String
+  category         String
+  summary          String
+  description      String
+  forms            String
+  packagingOptions String
+  moq              String
+  loadingPort      String?
+  imageUrl         String
+  galleryImages    String[]
+  isActive         Boolean                @default(true)
+  sortOrder        Int                    @default(0)
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  specifications   ProductSpecification[]
+  documents        Document[]
+}
+
+model ProductSpecification {
+  id                String         @id @default(cuid())
+  productId         String
+  product           Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  parameter         String
+  illustrativeRange String
+  unit              String?
+  dataSource        SpecDataSource @default(ILLUSTRATIVE_EXAMPLE)
+  notes             String?
+  sortOrder         Int            @default(0)
+}
+
+model Rfq {
+  id              String     @id @default(cuid())
+  reference       String     @unique
+  businessUnit    String
+  enquiryType     String
+  product         String
+  specifications  String
+  quantity        String
+  destination     String
+  loadingPort     String?
+  originCountry   String?
+  packaging       String?
+  requiredDate    String?
+  incoterms       String?
+  message         String?
+  attachmentUrl   String?
+  status          LeadStatus @default(NEW)
+  internalNotes   String?
+  quotedAmount    String?
+  currency        String?    @default("USD")
+  customerId      String?
+  customer        User?      @relation("CustomerRfqs", fields: [customerId], references: [id])
+  assignedToId    String?
+  assignedTo      User?      @relation("AssignedRfqs", fields: [assignedToId], references: [id])
+  contactName     String
+  contactEmail    String
+  contactPhone    String?
+  company         String?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  documents       Document[]
+  orders          Order[]
+}
+
+model Ticket {
+  id           String         @id @default(cuid())
+  reference    String         @unique
+  subject      String
+  category     String
+  message      String
+  status       TicketStatus   @default(OPEN)
+  priority     TicketPriority @default(NORMAL)
+  customerId   String?
+  customer     User?          @relation("CustomerTickets", fields: [customerId], references: [id])
+  assignedToId String?
+  assignedTo   User?          @relation("AssignedTickets", fields: [assignedToId], references: [id])
+  contactName  String
+  contactEmail String
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  replies      TicketReply[]
+}
+
+model TicketReply {
+  id        String   @id @default(cuid())
+  ticketId  String
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author    String
+  message   String
+  internal  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Supplier {
+  id              String         @id @default(cuid())
+  reference       String         @unique
+  companyName     String
+  contactName     String
+  contactEmail    String
+  contactPhone    String?
+  country         String
+  productsOffered String
+  originPorts     String?
+  capacityNotes   String?
+  status          SupplierStatus @default(PENDING)
+  reviewNotes     String?
+  reviewedBy      String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  documents       Document[]
+}
+
+model Document {
+  id          String       @id @default(cuid())
+  title       String
+  docType     DocumentType @default(OTHER)
+  fileName    String
+  mimeType    String
+  sizeBytes   Int
+  storageKey  String       @unique
+  uploadedBy  String
+  isPublic    Boolean      @default(false)
+  productId   String?
+  product     Product?     @relation(fields: [productId], references: [id], onDelete: SetNull)
+  rfqId       String?
+  rfq         Rfq?         @relation(fields: [rfqId], references: [id], onDelete: SetNull)
+  supplierId  String?
+  supplier    Supplier?    @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  customerId  String?
+  customer    User?        @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  createdAt   DateTime     @default(now())
+}
+
+model Order {
+  id              String          @id @default(cuid())
+  orderNumber     String          @unique
+  rfqId           String?
+  rfq             Rfq?            @relation(fields: [rfqId], references: [id], onDelete: SetNull)
+  customerId      String?
+  customer        User?           @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerEmail   String
+  customerName    String
+  company         String?
+  product         String
+  quantity        String
+  totalAmount     String?
+  currency        String          @default("USD")
+  incoterms       String?
+  loadingPort     String?
+  dischargePort   String
+  vesselOrCarrier String?
+  trackingNumber  String?
+  status          OrderStatus     @default(CONFIRMED)
+  etaDate         String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  events          ShipmentEvent[]
+}
+
+model ShipmentEvent {
+  id         String      @id @default(cuid())
+  orderId    String
+  order      Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status     OrderStatus
+  location   String
+  notes      String?
+  recordedBy String
+  createdAt  DateTime    @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actor     String
+  action    String
+  entity    String
+  entityId  String
+  metadata  Json?
+  createdAt DateTime @default(now())
+}

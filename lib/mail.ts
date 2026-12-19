@@ -2,7 +2,7 @@ import nodemailer from "nodemailer";
 import { siteConfig } from "@/lib/config";
 
 export async function sendMail(to: string, subject: string, html: string) {
-  const host = process.env.SMTP_HOST;
+  const host = process.env.SMTP_HOST || process.env.SMTP_SERVER;
   if (!host || !process.env.SMTP_USER || !process.env.SMTP_PASSWORD) {
     console.warn("SMTP is not configured; email skipped:", subject, "to", to);
     return { sent: false, reason: "SMTP_NOT_CONFIGURED" as const };

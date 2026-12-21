@@ -32,7 +32,7 @@ describe('Phase 5: React Email server-side rendering & escaping', () => {
     const rendered = await renderLeadThankYou({
       fullName: 'Omar Al-Harbi',
       companyName: 'Gulf Minerals',
-      websiteUrl: 'https://gulfminerals.com',
+      websiteUrl: 'https://gulfminerals.net',
       correlationId: 'corr-999',
     })
 
@@ -40,7 +40,7 @@ describe('Phase 5: React Email server-side rendering & escaping', () => {
     expect(rendered.templateVersion).toBe(EMAIL_TEMPLATES.LEAD_THANK_YOU)
     expect(rendered.subject).toBe('Thank You for Contacting Gulf Minerals')
     expect(rendered.html).toContain('Omar Al-Harbi')
-    expect(rendered.html).toContain('https://gulfminerals.com')
+    expect(rendered.html).toContain('https://gulfminerals.net')
     expect(rendered.text).toContain('Omar Al-Harbi')
     expect(rendered.text).toContain('corr-999')
   })

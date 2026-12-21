@@ -15,7 +15,7 @@ describe('Phase 8: Observability, PII redaction, and security', () => {
       apiKey: 're_secret_123',
       password: 'hunter2',
       message: 'Confidential body',
-      businessEmail: 'tariq@gulfminerals.com',
+      businessEmail: 'tariq@gulfminerals.net',
       nested: {
         authorization: 'Bearer xyz',
         recipientEmail: 'admin@gulfmineral.com',
@@ -26,7 +26,7 @@ describe('Phase 8: Observability, PII redaction, and security', () => {
     expect(sanitized.apiKey).toBe('[REDACTED]')
     expect(sanitized.password).toBe('[REDACTED]')
     expect(sanitized.message).toBe('[REDACTED]')
-    expect(sanitized.businessEmail).toBe('t***@gulfminerals.com')
+    expect(sanitized.businessEmail).toBe('t***@gulfminerals.net')
     expect((sanitized.nested as Record<string, unknown>).authorization).toBe('[REDACTED]')
     expect((sanitized.nested as Record<string, unknown>).recipientEmail).toBe('a***@gulfmineral.com')
     expect(maskEmail('x@y.com')).toBe('x***@y.com')
@@ -58,7 +58,7 @@ describe('Phase 8: Observability, PII redaction, and security', () => {
   it('protects /api/metrics with Bearer token authentication', async () => {
     const app = createApp({
       metrics: {
-        createDb: () => ({ db: {} as Database, pool: { end: vi.fn(async () => {}) } }),
+        createDb: () => ({ db: {} as Database, pool: { end: vi.fn(async () => { }) } }),
         collectMetrics: async () => ({
           leadsReceived: 12,
           outbox: { completed: 36, dead_letter: 0 },
@@ -72,9 +72,9 @@ describe('Phase 8: Observability, PII redaction, and security', () => {
     const env: Env = {
       DATABASE_URL: 'postgresql://user:pass@localhost:5432/test',
       ADMIN_EMAIL: 'admin@gulfmineral.com',
-      FROM_EMAIL: 'enquiries@gulfminerals.com',
+      FROM_EMAIL: 'enquiries@gulfminerals.net',
       COMPANY_NAME: 'Gulf Minerals',
-      WEBSITE_URL: 'https://gulfminerals.com',
+      WEBSITE_URL: 'https://gulfminerals.net',
       CRM_PROVIDER: 'none',
       METRICS_API_TOKEN: 'metrics-secret-token',
     }

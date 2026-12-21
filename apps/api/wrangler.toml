@@ -8,9 +8,9 @@ crons = ["* * * * *"]
 
 [vars]
 COMPANY_NAME = "Gulf Minerals"
-WEBSITE_URL = "https://gulfminerals.com"
+WEBSITE_URL = "https://gulfminerals.net"
 ADMIN_EMAIL = "admin@gulfmineral.com"
-FROM_EMAIL = "enquiries@gulfminerals.com"
+FROM_EMAIL = "enquiries@gulfminerals.net"
 CRM_PROVIDER = "none"
 CRM_FIELD_MAP_JSON = "{}"
 ENVIRONMENT = "development"

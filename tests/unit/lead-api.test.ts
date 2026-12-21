@@ -7,9 +7,9 @@ import type { Database } from '@gulf-minerals/database'
 const baseEnv: Env = {
   DATABASE_URL: 'postgresql://user:pass@localhost:5432/test',
   ADMIN_EMAIL: 'admin@gulfmineral.com',
-  FROM_EMAIL: 'enquiries@gulfminerals.com',
+  FROM_EMAIL: 'enquiries@gulfminerals.net',
   COMPANY_NAME: 'Gulf Minerals',
-  WEBSITE_URL: 'https://gulfminerals.com',
+  WEBSITE_URL: 'https://gulfminerals.net',
   CRM_PROVIDER: 'none',
   ENVIRONMENT: 'test',
 }
@@ -34,7 +34,7 @@ describe('Phase 2: Lead submission API & Turnstile', () => {
 
     const app = createApp({
       leads: {
-        createDb: () => ({ db: {} as Database, pool: { end: vi.fn(async () => {}) } }),
+        createDb: () => ({ db: {} as Database, pool: { end: vi.fn(async () => { }) } }),
         verifyTurnstile: async () => ({ success: true, skipped: true }),
         checkRateLimit: async () => ({ allowed: true }),
         createLead: createLeadMock,
@@ -138,7 +138,7 @@ describe('Phase 2: Lead submission API & Turnstile', () => {
   it('returns 429 with Retry-After when rate limit is exceeded', async () => {
     const app = createApp({
       leads: {
-        createDb: () => ({ db: {} as Database, pool: { end: vi.fn(async () => {}) } }),
+        createDb: () => ({ db: {} as Database, pool: { end: vi.fn(async () => { }) } }),
         verifyTurnstile: async () => ({ success: true }),
         checkRateLimit: async () => ({
           allowed: false,

@@ -68,7 +68,7 @@ export function createReactEmailRenderer(options: {
 
 export const defaultEmailRenderer: EmailRenderer = createReactEmailRenderer({
   companyName: 'Gulf Minerals',
-  websiteUrl: 'https://gulfminerals.com',
+  websiteUrl: 'https://gulfminerals.net',
 })
 
 export interface EmailWorkerConfig {

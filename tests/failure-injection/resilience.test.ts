@@ -53,9 +53,9 @@ describe('Phase 9 Failure Injection: Resilience and isolation', () => {
       })),
     })),
     insert: vi.fn(() => ({
-      values: vi.fn(() => ({ onConflictDoUpdate: vi.fn(async () => {}) })),
+      values: vi.fn(() => ({ onConflictDoUpdate: vi.fn(async () => { }) })),
     })),
-    update: vi.fn(() => ({ set: vi.fn(() => ({ where: vi.fn(async () => {}) })) })),
+    update: vi.fn(() => ({ set: vi.fn(() => ({ where: vi.fn(async () => { }) })) })),
   } as unknown as Database
 
   beforeEach(() => {
@@ -92,14 +92,14 @@ describe('Phase 9 Failure Injection: Resilience and isolation', () => {
       makeOutboxJob(OUTBOX_EVENT_TYPES.EMAIL_ADMIN_NOTIFICATION, 'email-1'),
       'worker-fi',
       emailAdapter,
-      { fromEmail: 'enquiries@gulfminerals.com', adminEmail: 'admin@gulfmineral.com' }
+      { fromEmail: 'enquiries@gulfminerals.net', adminEmail: 'admin@gulfmineral.com' }
     )
     const leadRes = await processEmailJob(
       fakeDb,
       makeOutboxJob(OUTBOX_EVENT_TYPES.EMAIL_LEAD_THANK_YOU, 'email-2'),
       'worker-fi',
       emailAdapter,
-      { fromEmail: 'enquiries@gulfminerals.com', adminEmail: 'admin@gulfmineral.com' }
+      { fromEmail: 'enquiries@gulfminerals.net', adminEmail: 'admin@gulfmineral.com' }
     )
 
     expect(crmRes).toBe('retried')
@@ -125,14 +125,14 @@ describe('Phase 9 Failure Injection: Resilience and isolation', () => {
       makeOutboxJob(OUTBOX_EVENT_TYPES.EMAIL_ADMIN_NOTIFICATION, 'email-1'),
       'worker-fi',
       emailAdapter,
-      { fromEmail: 'enquiries@gulfminerals.com', adminEmail: 'admin@gulfmineral.com' }
+      { fromEmail: 'enquiries@gulfminerals.net', adminEmail: 'admin@gulfmineral.com' }
     )
     const leadRes = await processEmailJob(
       fakeDb,
       makeOutboxJob(OUTBOX_EVENT_TYPES.EMAIL_LEAD_THANK_YOU, 'email-2'),
       'worker-fi',
       emailAdapter,
-      { fromEmail: 'enquiries@gulfminerals.com', adminEmail: 'admin@gulfmineral.com' }
+      { fromEmail: 'enquiries@gulfminerals.net', adminEmail: 'admin@gulfmineral.com' }
     )
 
     expect(adminRes).toBe('retried')
@@ -140,7 +140,7 @@ describe('Phase 9 Failure Injection: Resilience and isolation', () => {
   })
 
   it('reconciles expired leases from crashed workers into failed or dead_letter', async () => {
-    const updateSetMock = vi.fn(() => ({ where: vi.fn(async () => {}) }))
+    const updateSetMock = vi.fn(() => ({ where: vi.fn(async () => { }) }))
     const staleDb = {
       select: vi.fn(() => ({
         from: vi.fn(() => ({

@@ -74,7 +74,7 @@ export default {
         const emailAdapter = new ResendAdapter({ apiKey: env.RESEND_API_KEY })
         const renderer = createReactEmailRenderer({
           companyName: env.COMPANY_NAME || 'Gulf Minerals',
-          websiteUrl: env.WEBSITE_URL || 'https://gulfminerals.com',
+          websiteUrl: env.WEBSITE_URL || 'https://gulfminerals.net',
         })
         await runEmailWorker(
           db,
@@ -91,11 +91,11 @@ export default {
       const crmAdapter =
         env.CRM_PROVIDER !== 'none' && env.CRM_API_URL
           ? new RestCrmAdapter({
-              providerName: env.CRM_PROVIDER,
-              apiUrl: env.CRM_API_URL,
-              apiKey: env.CRM_API_KEY,
-              fieldMap: parseCrmFieldMap(env.CRM_FIELD_MAP_JSON),
-            })
+            providerName: env.CRM_PROVIDER,
+            apiUrl: env.CRM_API_URL,
+            apiKey: env.CRM_API_KEY,
+            fieldMap: parseCrmFieldMap(env.CRM_FIELD_MAP_JSON),
+          })
           : new NoopCrmAdapter()
 
       await runCrmWorker(db, crmAdapter)

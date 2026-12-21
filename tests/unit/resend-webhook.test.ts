@@ -33,7 +33,7 @@ describe('Phase 6: ResendAdapter and signed webhook handling', () => {
     const adapterOk = new ResendAdapter({ apiKey: 're_test', fetchFn: fetchOk })
 
     const okRes = await adapterOk.send({
-      from: 'Gulf Minerals <enquiries@gulfminerals.com>',
+      from: 'Gulf Minerals <enquiries@gulfminerals.net>',
       to: 'lead@example.com',
       subject: 'Test',
       html: '<p>Hi</p>',
@@ -149,8 +149,8 @@ describe('Phase 6: ResendAdapter and signed webhook handling', () => {
   })
 
   it('updates email_log and adds bounced/complained recipients to email_suppressions', async () => {
-    const updateSetMock = vi.fn(() => ({ where: vi.fn(async () => {}) }))
-    const insertValuesMock = vi.fn(() => ({ onConflictDoUpdate: vi.fn(async () => {}) }))
+    const updateSetMock = vi.fn(() => ({ where: vi.fn(async () => { }) }))
+    const insertValuesMock = vi.fn(() => ({ onConflictDoUpdate: vi.fn(async () => { }) }))
     const fakeDb = {
       update: vi.fn(() => ({ set: updateSetMock })),
       insert: vi.fn(() => ({ values: insertValuesMock })),
@@ -195,7 +195,7 @@ describe('Phase 6: ResendAdapter and signed webhook handling', () => {
   it('rejects unsigned webhook POST /api/webhooks/resend with 401', async () => {
     const app = createApp({
       webhooks: {
-        createDb: () => ({ db: {} as Database, pool: { end: vi.fn(async () => {}) } }),
+        createDb: () => ({ db: {} as Database, pool: { end: vi.fn(async () => { }) } }),
       },
     })
 
@@ -203,9 +203,9 @@ describe('Phase 6: ResendAdapter and signed webhook handling', () => {
       DATABASE_URL: 'postgresql://user:pass@localhost:5432/test',
       RESEND_WEBHOOK_SECRET: `whsec_${btoa('secret-key')}`,
       ADMIN_EMAIL: 'admin@gulfmineral.com',
-      FROM_EMAIL: 'enquiries@gulfminerals.com',
+      FROM_EMAIL: 'enquiries@gulfminerals.net',
       COMPANY_NAME: 'Gulf Minerals',
-      WEBSITE_URL: 'https://gulfminerals.com',
+      WEBSITE_URL: 'https://gulfminerals.net',
       CRM_PROVIDER: 'none',
     }
 

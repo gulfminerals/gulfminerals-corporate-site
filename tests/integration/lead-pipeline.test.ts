@@ -26,10 +26,10 @@ describe('Phase 9 Integration: Full lead -> outbox -> email + CRM pipeline', () 
         values: vi.fn((vals: unknown) => {
           if (Array.isArray(vals)) insertedOutbox.push(...(vals as Array<Record<string, unknown>>))
           else insertedOutbox.push(vals as Record<string, unknown>)
-          return { onConflictDoNothing: vi.fn(async () => {}) }
+          return { onConflictDoNothing: vi.fn(async () => { }) }
         }),
       })),
-      update: vi.fn(() => ({ set: vi.fn(() => ({ where: vi.fn(async () => {}) })) })),
+      update: vi.fn(() => ({ set: vi.fn(() => ({ where: vi.fn(async () => { }) })) })),
     }
     const fakeDb = {
       transaction: vi.fn(async (fn: (tx: typeof fakeTx) => Promise<void>) => fn(fakeTx)),
@@ -39,14 +39,14 @@ describe('Phase 9 Integration: Full lead -> outbox -> email + CRM pipeline', () 
         })),
       })),
       insert: vi.fn(() => ({
-        values: vi.fn(() => ({ onConflictDoUpdate: vi.fn(async () => {}) })),
+        values: vi.fn(() => ({ onConflictDoUpdate: vi.fn(async () => { }) })),
       })),
-      update: vi.fn(() => ({ set: vi.fn(() => ({ where: vi.fn(async () => {}) })) })),
+      update: vi.fn(() => ({ set: vi.fn(() => ({ where: vi.fn(async () => { }) })) })),
     } as unknown as Database
 
     const app = createApp({
       leads: {
-        createDb: () => ({ db: fakeDb, pool: { end: vi.fn(async () => {}) } }),
+        createDb: () => ({ db: fakeDb, pool: { end: vi.fn(async () => { }) } }),
         verifyTurnstile: async () => ({ success: true }),
         checkRateLimit: async () => ({ allowed: true }),
       },
@@ -55,9 +55,9 @@ describe('Phase 9 Integration: Full lead -> outbox -> email + CRM pipeline', () 
     const env: Env = {
       DATABASE_URL: 'postgresql://user:pass@localhost:5432/test',
       ADMIN_EMAIL: 'admin@gulfmineral.com',
-      FROM_EMAIL: 'enquiries@gulfminerals.com',
+      FROM_EMAIL: 'enquiries@gulfminerals.net',
       COMPANY_NAME: 'Gulf Minerals',
-      WEBSITE_URL: 'https://gulfminerals.com',
+      WEBSITE_URL: 'https://gulfminerals.net',
       CRM_PROVIDER: 'rest',
       CRM_API_URL: 'https://crm.example.com/leads',
     }
@@ -108,7 +108,7 @@ describe('Phase 9 Integration: Full lead -> outbox -> email + CRM pipeline', () 
     const resendAdapter = new ResendAdapter({ apiKey: 're_test', fetchFn: resendFetch })
     const renderer = createReactEmailRenderer({
       companyName: 'Gulf Minerals',
-      websiteUrl: 'https://gulfminerals.com',
+      websiteUrl: 'https://gulfminerals.net',
     })
 
     const adminJob = insertedOutbox.find(

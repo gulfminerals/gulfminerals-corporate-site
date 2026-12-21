@@ -46,7 +46,7 @@ function makeJob(overrides: Partial<OutboxRow> = {}): OutboxRow {
 }
 
 const workerConfig = {
-  fromEmail: 'enquiries@gulfminerals.com',
+  fromEmail: 'enquiries@gulfminerals.net',
   adminEmail: 'admin@gulfmineral.com',
   companyName: 'Gulf Minerals',
 }

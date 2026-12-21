@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #0b1220;
+  --color-brand-primary-dark: #070c16;
+  --color-brand-primary-mid: #162238;
+  --color-brand-accent: #8a5f0e;
+  --color-brand-accent-light: #e0ae48;
+  --color-brand-tint: #eef1f5;
+  --color-brand-tint-warm: #f6f2e9;
+  --color-ink: #0b1220;
+  --color-slate-body: #334155;
+  --color-slate-muted: #5a6578;
+  --color-line: #e2e6ec;
+  --color-surface: #f5f6f8;
+  --color-surface-card: #ffffff;
+  --color-surface-alt: #eef1f5;
+  --font-display: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    color: var(--color-slate-body);
+    background-color: var(--color-surface);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  h5,
+  h6 {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: var(--color-brand-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+.spatial-dots {
+  background-image: radial-gradient(rgba(11, 18, 32, 0.085) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.spatial-dots-dark {
+  background-image: radial-gradient(rgba(224, 174, 72, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.broadsheet-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 18, 32, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 18, 32, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.obsidian-mesh {
+  background-color: #0b1220;
+  background-image:
+    radial-gradient(ellipse 70% 60% at 88% 12%, rgba(224, 174, 72, 0.16), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 12% 90%, rgba(37, 99, 235, 0.14), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print,
+  [data-cookie-banner="true"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0b1220 !important;
+  }
+
+  .print-summary-sheet {
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}

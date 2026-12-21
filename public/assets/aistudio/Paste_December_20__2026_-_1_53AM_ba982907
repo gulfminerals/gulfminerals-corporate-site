@@ -1,0 +1,214 @@
+PART A — MASTER CONTEXT (paste first)
+A1. Role and objective
+Act as a senior UI/UX designer, creative director, full-stack React developer and corporate content strategist. Build a premium, responsive, production-ready website for Gulf Minerals International Trading LLC, an Oman-based mineral trading and procurement company and the Oman trading entity of Terra Axis Group.
+This is a standalone website for Gulf Minerals only. Do not include Terra Axis Technical Services, technical-service pages or the UAE office. The group is referenced only as described in A5.
+Goals: present Gulf Minerals’ mineral and commodity supply clearly, show its China sourcing and freight coordination capabilities, and generate qualified enquiries through a simple quotation journey. Visitors must understand in seconds what Gulf Minerals supplies, where it is based and how to request a quotation. Keep corporate storytelling short and visuals strong.
+A2. Output rules (all stages)
+• Build in stages. Complete only the current stage, then stop and wait.
+• Output every created or changed file in full. Never write “rest unchanged”.
+• No Lorem Ipsum, development notes or visible placeholder text. No dead buttons or links.
+• End every stage with a status table using only: PASS, FAILED, NOT TESTED, PENDING EXTERNAL CONFIGURATION. Never claim a test or build you could not run.
+A3. Company master data (store in src/config/company.js)
+Item	Value
+Company	Gulf Minerals International Trading LLC (short display name: Gulf Minerals)
+Country	Sultanate of Oman
+Part of	Terra Axis Group (Dubai, UAE)
+Public email	info@gulfminerals.net
+Enquiry recipient	terraaxis.net@gmail.com — server-side configuration only, never shown publicly or in the frontend bundle
+Group website	GROUP_SITE_URL = https://terraaxisgroup.com (configurable)
+Office: Gulf Minerals International Trading LLC, North Al Batinah Governorate, P.O. Box 80, Postal Code 327, Sohar, Sultanate of Oman.
+Contact rules: make the email clickable; use the address exactly as written; do not invent any telephone number, WhatsApp number, extra address, office, email or social profile. No telephone or WhatsApp is shown by default. Provide a config flag showGroupWhatsApp (default false); if later enabled it must be clearly labelled as the Terra Axis Group contact (+971 58 642 5788, https://wa.me/971586425788), never as an Oman number. Map buttons use Google Maps search links built from the address, not guessed coordinates. Keep every contact value in one config file.
+A4. Business portfolio
+Gulf Minerals focuses on mineral supply, commodity exports and international procurement.
+Product	Category	Common applications
+Sulphur	Industrial Commodity	Fertilisers, chemical processing
+Chrome Ore	Mineral	Ferrochrome, stainless steel
+Bitumen	Petroleum Product	Roads, waterproofing, infrastructure
+Urea	Fertiliser and Chemical	Agriculture, industrial uses
+Manganese Ore	Mineral	Steel, metallurgical processing
+Iron Ore	Mineral	Iron and steel production
+Other Minerals	Custom Supply	Customer-specific requirements
+Also: import and supply of products sourced from China, customer-specific procurement, international commodity trading, and road, air and sea freight coordination chosen by product suitability, quantity, destination, distance, delivery timeline and customer preference.
+Show “Available upon enquiry” or “Subject to confirmation” for grades, specifications, packaging, origin, certificates and availability. Never show prices, grades, purity, chemical compositions, stock, minimum order quantities, certificates, origin countries or delivery guarantees. Never imply ownership of mines, vessels, aircraft, trucks, warehouses or plants.
+A5. Parent-group reference (required)
+On the homepage, include a clearly visible section titled Part of Terra Axis Group containing this definition and a link:
+Gulf Minerals International Trading LLC is the Oman-based trading entity of Terra Axis Group, a UAE-based diversified business group operating across international commodity trading, global procurement and technical services.
+Link text: Visit Terra Axis Group — terraaxisgroup.com, pointing to GROUP_SITE_URL, opening in a new tab with rel="noopener". Style it as an elegant, compact band (not a loud banner). Also add a smaller “Part of Terra Axis Group” link in the footer and a short mention with the same link on the About page. Add parentOrganization (Terra Axis Group, with url) to the Organization JSON-LD. Do not describe the group’s other services in detail and do not claim Gulf Minerals offers them.
+A6. Brand and unique theme (derived from the Gulf Minerals logo)
+The Gulf Minerals website must have its own visual identity, taken from its own logo, and must not reuse the Terra Axis Group website’s palette or layout unless the logo itself uses those colours.
+1.  Inspect the uploaded Gulf Minerals logo. If it is missing, stop and report it; do not recreate the logo.
+2.  Extract the dominant and secondary colours and the character of its typography.
+3.  Build tokens with these roles: --brand-primary, --brand-primary-dark, --brand-accent, --brand-tint (very pale primary, for section and footer backgrounds), --ink (headings), --slate (body text), --line (borders), --surface (white and a soft off-white). Verify WCAG AA contrast for every text and button pair; use any low-contrast accent only for lines, icons and highlights, never body text on white.
+4.  Keep about 80 to 85% of surfaces light and use brand colours deliberately. Choose a heading typeface that suits the logo’s character and differs from the group website’s Manrope; pair it with a clean readable body font (Inter or similar). Self-host or load fonts efficiently with fallback stacks.
+5.  Create a distinctive look: asymmetric editorial image compositions, fine brand-coloured divider lines, and a subtle geometric or topographic-style pattern echoing the logo’s shapes. Line icons (Lucide). Soft shadows, moderate radius, restrained motion.
+Logo rules: use the file exactly as supplied in header, footer, emails and printable summaries. No redrawing, recolouring, filters, shadows, stretching, cropping or font substitution; keep clear space.
+Avoid: heavy gradients, glassmorphism, neon, cartoons, 3D, oversized type, endless identical card grids, long paragraphs, excessive animation, fake statistics or testimonials, and any FAQ section, page, link or structured data.
+A7. Images
+• Local files only under public/images/; no hotlinking.
+• If a slot is empty, show a branded tinted panel with the relevant icon and the slot’s alt text; never a broken image or visible filler text.
+• If image generation is available you may generate realistic photographs for missing slots and save them locally; never present them as Gulf Minerals’ own facilities or assets.
+• WebP or AVIF, responsive sizes, lazy loading below the fold, meaningful alt text, no repeated image across major sections.
+Folder	Slots
+images/hero/	minerals, china-sourcing, freight
+images/products/	sulphur, chrome-ore, bitumen, urea, manganese-ore, iron-ore, other-minerals
+images/logistics/	road, air, sea
+images/sourcing/	factory, inspection, warehouse, containers
+images/company/	oman-sohar, about
+A8. Content rules
+Professional international business English with British spelling; concise (most introductions 40 to 80 words). Do not fabricate founding dates, experience, headcount, revenue, customers, shipments, projects, approvals, licence numbers, ISO or other certifications, client logos, testimonials, specifications, availability, prices, delivery guarantees, addresses, phone numbers or social profiles. Provide editable Privacy Policy and Terms drafts for business review. Include a minimal cookie notice (essential cookies only, no analytics by default).
+A9. Technology and architecture
+Layer	Choice
+Frontend	React (JavaScript, JSX), Vite, Tailwind CSS, React Router, Motion for React, Lucide React, React Hook Form, Zod
+Backend	Node.js, Express, REST
+Email	Resend (default) or Nodemailer SMTP, selected by EMAIL_PROVIDER
+Tests	Vitest and React Testing Library; Vitest and Supertest
+Packaging	npm, Docker
+Language	English only; keep all copy in data files so Arabic can be added later
+No Angular, Vue, Next.js, TypeScript, website builders, hardcoded credentials or single-file app. Pin exact dependency versions (no ^ or ~). If npm cannot be run, state that package-lock.json must be generated with npm install once and committed.
+Folders: public/, src/ (components by feature, pages, layouts, hooks, context, config, data, utils, validations, api, styles), server/ (routes, controllers, services, middleware, templates, validations, config), tests/. Centralise editable content in src/data/ (company.js, products.js, quotationOptions.js, countries.js).
+A10. Routes (direct access, refresh and history must work)
+/ Home · /about-us · /products · /products/:slug · /china-sourcing · /logistics · /request-quote · /contact-us · /privacy-policy · /terms-and-conditions · custom 404.
+STAGE 1 — Foundation, layout and all content pages
+Build only this stage.
+1.  Setup: Vite project, Tailwind with the tokens from A6, fonts, folders, central config and data, lazy-loaded routes, error boundary, scroll restoration, SEO component (title, description, canonical, Open Graph). Cookie notice.
+2.  Header: slim utility bar (Sohar, Oman; info@gulfminerals.net) and a sticky white main navigation with the logo, Home, About Us, Products, China Sourcing, Logistics, Contact Us and a prominent Request for Quote button. Active states, scroll shadow, keyboard-accessible, hamburger menu with a quotation shortcut on mobile.
+3.  Footer: brand-tint background; logo and short introduction; quick links; products; the Sohar office with email and a View Location link; the small Part of Terra Axis Group link (A5); dynamic year, Privacy Policy, Terms, Back to Top.
+4.  Homepage, in order:
+    1.  Hero carousel (layered editorial composition, not centred text; 7-second auto-rotation, arrows, pause, progress indicator, swipe, reduced-motion support):
+        ▪ Oman-Based Mineral Trading. Worldwide Supply. — Supplying essential minerals and industrial commodities to international markets through coordinated trading and procurement. Buttons: Explore Our Products, Request a Quote.
+        ▪ Your Sourcing Connection to China. — Requirement-based product sourcing and procurement connecting your business with international supply opportunities. Buttons: Explore China Sourcing, Submit Your Requirement.
+        ▪ From Source to Destination. — Flexible road, air and sea freight arrangements coordinated around your products, destination and delivery requirements. Buttons: Explore Logistics, Discuss Your Shipment.
+    2.  Highlights strip (subtle count-up, no other statistics): 06 Core Commodities, 03 Freight Modes, 01 Office in Sohar, Oman.
+    3.  Company introduction: a short, factual introduction to Gulf Minerals (Oman-based trading entity, mineral supply, commodity exports, procurement) with an image composition.
+    4.  Products: interactive showcase of the seven items (image slot, category, applications, View Product, Request Quote) plus a custom panel Looking for another product or mineral? with Submit Custom Requirement.
+    5.  How We Work: interactive six-step timeline: Submit Requirement, Requirement Assessment, Sourcing and Availability Review, Commercial Quotation, Order Confirmation, Shipment and Delivery Coordination.
+    6.  China Sourcing: capabilities (product sourcing, requirement-based procurement, supplier coordination, custom and bulk enquiries, import coordination, freight arrangements) with Explore China Sourcing and Submit Product Requirement.
+    7.  Flexible Freight. Global Reach.: Road, Air and Sea with the selection factors (product classification, quantity, destination, distance, timeline, customer preference); no implied asset ownership.
+    8.  Why Gulf Minerals: six factual advantages with icons — International Sourcing Capabilities, Flexible Procurement Solutions, Multiple Freight Options, Customer-Specific Requirements, Oman-Based Trading Office, Coordinated Business Support.
+    9.  Part of Terra Axis Group: the definition and link exactly as in A5.
+    10.  Final call to action: Let’s Discuss Your Next Requirement. with Request a Quote and Contact Our Team.
+5.  About Us: overview, what Gulf Minerals does, capabilities, relationship to Terra Axis Group (with link), Vision, Mission, Values, call to action. No fictional history or leadership.
+    ◦ Vision: To be a trusted international trading partner connecting global resources and procurement capabilities to evolving industrial requirements.
+    ◦ Mission: To deliver dependable commodity supply and tailored procurement solutions through transparent communication, coordinated execution and customer-focused business practices.
+    ◦ Values: Integrity, Reliability, Professionalism, Accountability, Customer Focus, Continuous Improvement.
+6.  Products: category filters (All, Minerals, Industrial Commodities, Fertilisers, Petroleum Products, Custom Requirements), quick-view modal (focus trap, Esc to close), and /products/:slug pages with photo, overview, applications, enquiry options (specification, packaging, quantity, freight) marked subject to confirmation, related commodities and a Request Quote button that preselects the product.
+7.  China Sourcing and Logistics pages: capabilities, product categories (Industrial Machinery, Construction Materials, Electrical Equipment, Electronics, Mechanical Components, Furniture and Interiors, Hardware and Tools, Packaging Materials, Consumer Products, Automotive Components, Custom-Manufactured Products), how requirements are handled, freight modes and selection factors, and quotation calls to action.
+8.  Privacy Policy, Terms and Conditions drafts, and the 404 page. Stub the Contact and Request pages with a proper header until Stage 2.
+Stage 1 ends with: status table, empty image slots, and the local run command.
+STAGE 2 — Quotation, contact and enquiry experience (frontend)
+Code against this API contract (the backend arrives in Stage 3): POST /api/quotation and POST /api/contact as multipart/form-data with a payload JSON field and optional files, plus an Idempotency-Key header (a UUID reused on retry). Success: { ok: true, reference }. Failure: { ok: false, code, message, fieldErrors? }. Show the confirmation screen only when ok is true and a reference is returned; on any error, network failure or timeout show a clear message with Retry and keep every entered value.
+2.1 Request for Quote (/request-quote)
+A multi-step conditional wizard (React Hook Form and Zod) favouring selection cards, searchable dropdowns, radio and checkbox groups, quantity steppers and date pickers over typing, with a progress indicator, Previous and Next, a live summary panel (collapsible on mobile), an editable review step, “Other” and “Not sure” options where sensible, and inline validation. Selections persist across steps. Query parameters preselect context (for example ?type=minerals&product=sulphur). The business entity is always Gulf Minerals; do not ask for one.
+Step 1 — Requirement type (selection cards): Minerals & Commodity Trading; Product Sourcing from China; Other Business Requirements.
+Scenario A — Minerals and Commodity Trading
+1.  Products: Sulphur, Chrome Ore, Bitumen, Urea, Manganese Ore, Iron Ore, Other Minerals (free-text name), Multiple Products. Allow several product lines, each with its own requirements.
+2.  Per-product requirements:
+Field	Options
+Grade	Customer-Specified Grade, Standard Requirement, Not Sure, Other
+Quantity	Numeric, greater than zero
+Unit	Metric Tonnes, Kilograms, Containers, Bags, Other
+Packaging	Filtered per product (below), plus Other
+Purchase frequency	One-Time, Weekly, Monthly, Quarterly, Annual Contract
+Required delivery	ASAP, 15 Days, 30 Days, 60 Days, Flexible, Select Date
+Certificates	Required, Not Required, To Be Discussed
+Specification sheet	Optional upload
+Packaging preferences (customer preferences, not supply commitments): Sulphur — Bulk, Jumbo Bags, Standard Bags, Containers; Chrome Ore, Manganese Ore, Iron Ore — Bulk, Jumbo Bags, Containers; Bitumen — Bulk, Drums, Containers; Urea — Bulk, Jumbo Bags, Standard Bags, Containers; Other Minerals — all options.
+3.  Shipping: destination country (searchable), city, destination port where relevant, preferred country of origin (or Supplier Recommendation), preferred freight (Road, Air, Sea, Supplier Recommendation, Other), commercial term (EXW, FCA, FOB, CFR, CIF, CPT, CIP, DAP, DDP, To Be Discussed) and named place or port. Rule: show FOB, CFR and CIF only when freight is Sea, Supplier Recommendation or Other. State that all selections are preferences subject to commercial confirmation.
+Scenario B — Product Sourcing from China
+1.  Category cards (the eleven categories in Stage 1, plus Other).
+2.  Repeatable product lines: product name, quantity, unit, preferred brand (optional), customisation (Yes, No, Not Sure), sample required (Yes, No, To Be Discussed), target budget (optional) with currency (AED, USD, CNY, OMR, EUR, Other), reference URL (optional, validated), specification upload, product image upload.
+3.  Delivery: destination country and city, preferred shipping method (Road, Air, Sea, Recommend), required date, purchase frequency, additional requirements.
+Scenario C — Other Business Requirements
+Enquiry category, requirement subject, description, estimated quantity or project size, location, expected timeline, supporting documents, remarks.
+Common customer details
+Customer type (Individual or Business); full name; company name (required for Business); email; searchable country-code selector and mobile number; country and city; preferred contact method (Email, Telephone, WhatsApp); remarks; optional documents; mandatory privacy consent linking to the Privacy Policy. Hidden honeypot field and minimum-time-to-submit timestamp.
+Uploads (enforced on client and server): PDF, JPG, PNG, WebP, DOC, DOCX, XLS, XLSX; 10 MB per file, 5 files, 25 MB total; show names, sizes, remove buttons and errors.
+Review and confirmation: an editable summary (requirement category, products, quantities, specifications, destination, timeline, contact details, file names) with an Edit link per section. Confirmation text: “Thank you for contacting Gulf Minerals. Your quotation request has been received successfully. Our team will review your requirements and contact you using your preferred communication method.” Show the reference, Print Enquiry Summary (print stylesheet with logo, reference, date and summary), Return to Home and Submit Another Request.
+2.2 Contact Us (/contact-us)
+• Heading Let’s Connect, with an introduction about mineral supply, commodity exports and procurement enquiries.
+• One office card for Sohar: full address, email, Send Email, View Location (Google Maps search link) and Enquire Now. No telephone or WhatsApp unless enabled by the A3 flag.
+• Form: full name, company name, email, country code and mobile, country, enquiry type, subject, message, optional attachment, privacy consent. Enquiry types: General Enquiry, Mineral and Commodity Supply, China Product Sourcing, Logistics Enquiry, Business Partnership, Supplier Registration Enquiry, Existing Order Enquiry, Feedback, Other.
+• A panel directing detailed requirements to the quotation wizard.
+• References are generated by the server: GMI-RFQ-YYYYMMDD-XXXXXX and GMI-ENQ-YYYYMMDD-XXXXXX.
+Wire every Request Quote button to the wizard with the correct preselection and add frontend tests for the conditional logic, filtering rules and failure and retry behaviour (mocked API).
+Stage 2 ends with: status table and a list of every button that opens the wizard with its preselection.
+(Stage 3 — backend, deployment, SEO and QA — follows below.)
+STAGE 3 — Backend, email, security and deployment
+Build only this stage. Nothing here may be simulated.
+3.1 Server
+Express REST API in server/. In production Express also serves the compiled React app from dist/ and falls back to index.html for non-API routes (single-service default). Development runs Vite with a proxy to the API on 3001; production defaults to 8080.
+Method	Endpoint	Purpose
+POST	/api/contact	Contact enquiries
+POST	/api/quotation	Quotation requests
+GET	/api/health	Liveness
+GET	/api/ready	Readiness (configuration present, email provider configured)
+3.2 Submission behaviour
+• Validate every field again on the server with Zod (types, lengths, enums from quotationOptions.js, business-customer rules, email and URL formats). Escape all output used in emails. Reject unknown fields.
+• Generate the reference on the server: GMI-RFQ-YYYYMMDD-XXXXXX or GMI-ENQ-YYYYMMDD-XXXXXX, date in the Asia/Muscat time zone, six random characters from an unambiguous alphabet (no 0, O, 1, I), guaranteed unique.
+• Idempotency: store each Idempotency-Key with its result for a limited time; a repeated key returns the original result and sends nothing again. Document that multi-instance deployments need a shared store.
+• Order of operations: validate; send the internal enquiry email with three retries and exponential backoff; if that fails, return a clear failure so nothing is reported as received; if it succeeds, send the customer acknowledgement; if only the acknowledgement fails, still return success with the reference and ackSent: false so the UI can say the confirmation email could not be sent and the reference should be kept. A failed acknowledgement must never create a second internal enquiry.
+• Never log customer details, file contents or credentials; log reference, route, status and timing only, as structured, redacted logs.
+3.3 Email
+• Provider chosen by EMAIL_PROVIDER (resend default, or smtp). The recipient comes only from ENQUIRY_RECIPIENT (terraaxis.net@gmail.com in the example file, changeable in configuration).
+• Subjects: [Gulf Minerals] New RFQ | Product or Category | Reference and [Gulf Minerals] New Enquiry | Category | Reference. Reply-To is the customer’s validated email.
+• Branded table-based HTML email with a plain-text alternative: Gulf Minerals logo, reference, submission date and Oman local time, customer details, products or sourcing lines, quantities, specifications, freight requirements, destination, timeline, remarks, and attachments (attached files, or a clear list of file names if size limits prevent attaching).
+• Customer acknowledgement, subject Thank You for Your Enquiry | Gulf Minerals | <Reference>:
+Dear [Customer Name], Thank you for contacting Gulf Minerals International Trading LLC. We have received your enquiry and our team will review the submitted requirements. Your enquiry reference number is [Reference Number]. Please retain this reference for future correspondence. We appreciate the opportunity to assist you. Best regards, Gulf Minerals International Trading LLC, North Al Batinah Governorate, P.O. Box 80, Postal Code 327, Sohar, Sultanate of Oman, info@gulfminerals.net
+Include a short summary of the submitted requirement and a small “Part of Terra Axis Group” line linking to GROUP_SITE_URL. Do not add a telephone number.
+3.4 Security
+Helmet headers; a Content Security Policy compatible with the fonts and assets in use; CORS restricted to ALLOWED_ORIGINS; per-IP rate limiting; honeypot and minimum-time checks; body and timeout limits; multipart limits; file validation by extension, MIME type and magic bytes with generated safe file names; files kept in memory or a private temp folder and deleted after sending; HTTPS-ready settings (trust proxy); graceful shutdown; no raw server errors sent to the browser; no credentials or recipient address anywhere in the frontend bundle.
+3.5 Production files
+Create: Dockerfile (multi-stage, non-root user, HEALTHCHECK), .dockerignore, docker-compose.yml, nginx.conf (optional reverse proxy with SPA fallback and caching), .env.example, .gitignore, package.json (exact pinned versions), README.md, DEPLOYMENT.md.
+Scripts: dev, lint, test, build, start. First install uses npm install (creates the lockfile, which must be committed); later installs and CI use npm ci. Docker: docker compose up --build -d.
+NODE_ENV=production
+PORT=8080
+
+SITE_URL=
+GROUP_SITE_URL=https://terraaxisgroup.com
+FRONTEND_URL=
+ALLOWED_ORIGINS=
+
+EMAIL_PROVIDER=resend
+RESEND_API_KEY=
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=
+SMTP_PASS=
+EMAIL_FROM=
+
+ENQUIRY_RECIPIENT=terraaxis.net@gmail.com
+
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX=20
+MAX_UPLOAD_SIZE_MB=10
+LOG_LEVEL=info
+DEPLOYMENT.md must cover Google Cloud Run, Docker on a Linux VPS, generic Node hosting, custom domain and DNS, HTTPS, reverse proxy, environment variables and email setup. For email it must explain that EMAIL_FROM should be an address on the company’s own verified domain with SPF, DKIM and DMARC records, that Resend requires domain verification, and that Gmail SMTP needs an app password, has daily sending limits and may reduce deliverability.
+Backend tests (Vitest and Supertest): validation failures, reference format, idempotency, email-failure paths, upload rejection (wrong type, oversize, spoofed extension), rate limiting, health and ready endpoints. Mock the email provider in tests only.
+Stage 3 ends with: status table. Live email delivery stays PENDING EXTERNAL CONFIGURATION unless real credentials were supplied and a real send was performed.
+STAGE 4 — SEO, accessibility, performance, QA and handover
+4.1 SEO
+• Unique title and meta description for every route. Homepage title: Gulf Minerals | Mineral Suppliers & Exporters in Sohar, Oman. Homepage description: Gulf Minerals International Trading LLC supplies sulphur, chrome ore, bitumen, urea, manganese ore and iron ore, with China product sourcing and freight coordination from Sohar, Oman.
+• Canonical URLs from SITE_URL, Open Graph and social metadata (local share image), semantic landmarks, one h1 per page.
+• JSON-LD: Organization (Sohar office, parentOrganization Terra Axis Group with its URL), Product for commodities (no price, grade, availability or rating), BreadcrumbList. No FAQ markup.
+• sitemap.xml and robots.txt generated from the route and data files using SITE_URL.
+• Have Express inject each route’s title, description, canonical and Open Graph tags into index.html on the first response so crawlers and link previews see correct metadata.
+• Natural use of: mineral suppliers Oman, mineral exporters Oman, mineral suppliers Sohar Oman, sulphur suppliers, chrome ore suppliers, bitumen suppliers, urea exporters, manganese ore suppliers, iron ore trading company, China product sourcing, international commodity trading. No keyword stuffing.
+4.2 Accessibility and performance
+• WCAG 2.2 AA: keyboard operation, visible focus, labelled controls, accessible error messages and live regions, focus management in dropdowns, modals and wizard steps, reduced-motion support, skip link, contrast verified for the logo-derived palette.
+• Targets (report only if actually measured): Lighthouse Performance 90+, Accessibility 95+, Best Practices 95+, SEO 95+; LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms.
+• Route-level code splitting, lazy images with dimensions, font-display: swap, compression and long-lived caching for hashed assets.
+4.3 Responsive and browser QA
+Check 320, 375, 390, 430, 768, 1024, 1280, 1440, 1920 and 2560 px in Chrome, Safari, Firefox and Edge: no overflow, overlap, clipping or distorted images; the cookie notice never covering controls. Anything not actually checked is reported as NOT TESTED.
+4.4 Full QA
+Walk every route, link, button, filter, tab, carousel control, dropdown, modal and form; run lint, tests and the production build; fix every defect; confirm no console errors, no FAQ content or markup, no Terra Axis Technical Services content, no invented contact details, the Part of Terra Axis Group section and link on the homepage working, and the recipient address and credentials absent from the frontend bundle.
+4.5 Handover
+Provide the complete source, README.md (install, run, test, build, folder map, how to edit company data, products and quotation options, how to add images and change GROUP_SITE_URL), DEPLOYMENT.md, and a final acceptance table with PASS, FAILED, NOT TESTED or PENDING EXTERNAL CONFIGURATION for: original logo unaltered, unique logo-derived theme, six commodities plus custom, China sourcing, road/air/sea, Sohar address, info@gulfminerals.net, no invented phone numbers, group reference and link on the homepage, contact form, quotation wizard, customer acknowledgement, secure attachments, no FAQ, responsive layouts, SEO, no dead buttons or placeholders, no exposed credentials, production build, Docker.
+Before you go live (tasks only you can do)
+1.  Upload the final Gulf Minerals logo; the whole theme depends on it.
+2.  Confirm the group website address. You wrote terraaxisgroup.com, but the group email address supplied earlier is victory@terraaaxisgroup.com (three “a” letters). Set GROUP_SITE_URL to the correct domain.
+3.  Add a matching link back to Gulf Minerals on the Terra Axis Group website once this site has a live address.
+4.  Decide whether Gulf Minerals should have its own enquiry inbox instead of terraaxis.net@gmail.com, and whether an Oman telephone or WhatsApp number will be published.
+5.  Add photographs to the image slots, set up a verified email domain, and send a real test enquiry end to end.
+6.  Have the Privacy Policy and Terms reviewed by a qualified adviser, and publish trade licence details only if you choose to.
+7.  Check the Google Maps link, set SITE_URL, point DNS, enable HTTPS and submit the sitemap.

@@ -1,0 +1,18 @@
+# Legacy monorepo artifacts
+apps/
+packages/
+migrations/
+tests/
+vitest.config.ts
+tsconfig.base.json
+eslint.config.js
+
+# Local & container files
+.env
+.env.*
+!.env.example
+docker-compose.yml
+nginx.conf
+.dockerignore
+bun.lock
+*.log

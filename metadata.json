@@ -1,0 +1,6 @@
+{
+  "name": "Gulf Minerals International Trading LLC",
+  "description": "Gulf Minerals International Trading LLC supplies sulphur, chrome ore, bitumen, urea, manganese ore and iron ore, with China product sourcing and freight coordination from Sohar, Oman.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

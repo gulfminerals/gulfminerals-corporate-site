@@ -1,0 +1,16 @@
+name = "gulf-minerals-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-18"
+compatibility_flags = ["nodejs_compat"]
+
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+COMPANY_NAME = "Gulf Minerals"
+WEBSITE_URL = "https://gulfminerals.com"
+ADMIN_EMAIL = "admin@gulfmineral.com"
+FROM_EMAIL = "enquiries@gulfminerals.com"
+CRM_PROVIDER = "none"
+CRM_FIELD_MAP_JSON = "{}"
+ENVIRONMENT = "development"

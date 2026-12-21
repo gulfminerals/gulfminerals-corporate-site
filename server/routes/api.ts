@@ -199,7 +199,7 @@ export function createApiRouter(config: ServerConfig, customEmailService?: Email
 
       const internalEmail = buildInternalEnquiryEmail({
         subject: `[Gulf Minerals] New Enquiry | ${categoryLabel} | ${reference}`,
-        heading: 'New Website Enquiry',
+        heading: 'New Enquiry',
         reference,
         submittedAtOman,
         customerRows,

@@ -128,7 +128,7 @@ export function CommodityLedger() {
                 aria-selected={isSelected}
                 onMouseEnter={() => setSelectedSlug(product.slug)}
                 onClick={() => setSelectedSlug(product.slug)}
-                className={`relative rounded-2xl p-5 text-left flex flex-col justify-between gap-4 border transition-all duration-200 cursor-pointer overflow-hidden ${
+                className={`relative rounded-2xl p-5 text-left flex flex-col justify-start gap-3 border transition-all duration-200 cursor-pointer overflow-hidden ${
                   isLastOdd ? 'sm:col-span-2' : ''
                 } ${
                   isSelected
@@ -167,6 +167,15 @@ export function CommodityLedger() {
                     {product.categoryLabel}
                   </p>
                 </div>
+                <p
+                  className={`mt-auto pt-2.5 border-t text-[11px] leading-snug line-clamp-1 ${
+                    isSelected
+                      ? 'border-white/10 text-slate-400'
+                      : 'border-[#E2E6EC] text-[#64748B]'
+                  }`}
+                >
+                  {product.shortApplications}
+                </p>
               </button>
             );
           })}

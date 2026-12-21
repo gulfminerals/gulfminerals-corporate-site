@@ -54,38 +54,6 @@ export const PRODUCT_FILTER_CATEGORIES: ProductCategoryFilter[] = [
 
 export const products: ProductItem[] = [
   {
-    slug: 'sulphur',
-    name: 'Sulphur',
-    categoryLabel: 'Industrial Commodity',
-    filterGroup: 'Industrial Commodities',
-    shortApplications: 'Fertilisers, chemical processing',
-    applications: [
-      'Fertiliser manufacturing and soil nutrients',
-      'Industrial chemical processing',
-      'Sulphuric acid feedstock',
-      'General industrial supply requirements',
-    ],
-    overview:
-      'Gulf Minerals coordinates international supply enquiries for industrial sulphur destined for fertiliser producers and chemical processing sectors. Requirements are assessed individually for grade, form, packaging and shipment coordination from Sohar, Oman and international supply channels.',
-    image: companyConfig.assets.productSulphur,
-    imageAlt: 'Bright yellow crystalline industrial sulphur granules and lumps on dark slate',
-    visualTone: 'gold',
-    motifLabel: 'Industrial Sulphur Supply',
-    packagingOptions: ['Bulk', 'Jumbo Bags', 'Standard Bags', 'Containers'],
-    isCoreCommodity: true,
-    enquiryMeta: {
-      grades: 'Available upon enquiry',
-      specifications: 'Subject to confirmation',
-      packaging: 'Customer preference — subject to confirmation',
-      origin: 'Subject to confirmation',
-      certificates: 'Available upon enquiry',
-      availability: 'Subject to confirmation',
-    },
-    seoTitle: 'Sulphur Suppliers | Gulf Minerals International Trading LLC',
-    seoDescription:
-      'Sulphur supply enquiries for fertilisers and chemical processing. Coordinated international commodity trading from Sohar, Oman. Specifications available upon enquiry.',
-  },
-  {
     slug: 'chrome-ore',
     name: 'Chrome Ore',
     categoryLabel: 'Mineral',
@@ -116,6 +84,38 @@ export const products: ProductItem[] = [
     seoTitle: 'Chrome Ore Suppliers | Gulf Minerals International Trading LLC',
     seoDescription:
       'Chrome ore mineral supply enquiries for ferrochrome and stainless steel production from Sohar, Oman. Grades and availability subject to confirmation.',
+  },
+  {
+    slug: 'sulphur',
+    name: 'Sulphur',
+    categoryLabel: 'Industrial Commodity',
+    filterGroup: 'Industrial Commodities',
+    shortApplications: 'Fertilisers, chemical processing',
+    applications: [
+      'Fertiliser manufacturing and soil nutrients',
+      'Industrial chemical processing',
+      'Sulphuric acid feedstock',
+      'General industrial supply requirements',
+    ],
+    overview:
+      'Gulf Minerals coordinates international supply enquiries for industrial sulphur destined for fertiliser producers and chemical processing sectors. Requirements are assessed individually for grade, form, packaging and shipment coordination from Sohar, Oman and international supply channels.',
+    image: companyConfig.assets.productSulphur,
+    imageAlt: 'Bright yellow crystalline industrial sulphur granules and lumps on dark slate',
+    visualTone: 'gold',
+    motifLabel: 'Industrial Sulphur Supply',
+    packagingOptions: ['Bulk', 'Jumbo Bags', 'Standard Bags', 'Containers'],
+    isCoreCommodity: true,
+    enquiryMeta: {
+      grades: 'Available upon enquiry',
+      specifications: 'Subject to confirmation',
+      packaging: 'Customer preference — subject to confirmation',
+      origin: 'Subject to confirmation',
+      certificates: 'Available upon enquiry',
+      availability: 'Subject to confirmation',
+    },
+    seoTitle: 'Sulphur Suppliers | Gulf Minerals International Trading LLC',
+    seoDescription:
+      'Sulphur supply enquiries for fertilisers and chemical processing. Coordinated international commodity trading from Sohar, Oman. Specifications available upon enquiry.',
   },
   {
     slug: 'bitumen',

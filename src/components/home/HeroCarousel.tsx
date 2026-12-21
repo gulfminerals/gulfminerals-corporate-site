@@ -6,11 +6,11 @@ import { useRfqModal } from '../../context/RfqModalContext';
 
 const GALLERY_PANELS = [
   {
-    to: '/products/sulphur',
-    image: companyConfig.assets.productSulphur,
-    alt: 'Industrial yellow sulphur mineral crystals on dark stone',
+    to: '/products/chrome-ore',
+    image: companyConfig.assets.productChromeOre,
+    alt: 'Raw dark metallic chrome ore rock specimens on cool limestone surface',
     eyebrow: 'Core Commodity',
-    title: 'Sulphur & Minerals',
+    title: 'Chrome Ore & Minerals',
     colClass: 'md:col-span-3',
   },
   {

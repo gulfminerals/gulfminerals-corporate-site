@@ -62,6 +62,13 @@ function formatFromHeader(from: string): string {
   return `Gulf Minerals <${trimmed}>`;
 }
 
+export function parseRecipients(raw: string): string[] {
+  return raw
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 // Reuse transporter across warm serverless invocations keyed by config fingerprint
 const transporterCache = new Map<string, Transporter>();
 
@@ -119,12 +126,13 @@ export class EmailService {
     }
 
     const fromHeader = formatFromHeader(this.config.emailFrom);
+    const recipients = parseRecipients(msg.to);
 
     if (this.config.emailProvider === 'resend') {
       const resend = new Resend(this.config.resendApiKey);
       const { error } = await resend.emails.send({
         from: fromHeader,
-        to: msg.to,
+        to: recipients,
         replyTo: msg.replyTo,
         subject: msg.subject,
         html: msg.html,
@@ -144,7 +152,7 @@ export class EmailService {
 
     await transporter.sendMail({
       from: fromHeader,
-      to: msg.to,
+      to: recipients,
       replyTo: msg.replyTo,
       subject: msg.subject,
       html: msg.html,

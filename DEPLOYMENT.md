@@ -45,7 +45,7 @@ Configure these in **Vercel Project Settings → Environment Variables**:
 | `SMTP_USER` | SMTP username / email account. |
 | `SMTP_PASS` | SMTP password or **App Password** (required for Gmail / M365 with 2FA). |
 | `EMAIL_FROM` | Verified sender address (defaults to `SMTP_USER` when using SMTP). |
-| `ENQUIRY_RECIPIENT` | Destination inbox for enquiries (default: `terraaxis.net@gmail.com`). |
+| `ENQUIRY_RECIPIENT` | Destination inbox(es) for enquiries, comma-separated (default: `terraaxis.net@gmail.com`). |
 | `GROUP_SITE_URL` | `https://terraaxisgroup.com` |
 | `SITE_URL` | Optional canonical URL (defaults automatically to `VERCEL_PROJECT_PRODUCTION_URL`). |
 

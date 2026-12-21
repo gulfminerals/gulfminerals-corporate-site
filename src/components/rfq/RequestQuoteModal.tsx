@@ -387,6 +387,9 @@ export function RequestQuoteModal() {
       return;
     }
 
+    if (res.fieldErrors) {
+      setErrors(res.fieldErrors);
+    }
     setSubmitError(res.message);
     scrollTop();
   }

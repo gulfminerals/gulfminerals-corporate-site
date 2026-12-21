@@ -60,7 +60,6 @@ export const GRADE_OPTIONS = [
 
 export const UNIT_OPTIONS = [
   'Metric Tonnes',
-  'Kilograms',
   'Containers',
   'Bags',
   'Other',

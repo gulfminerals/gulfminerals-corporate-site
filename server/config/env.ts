@@ -40,12 +40,20 @@ function resolveSiteUrl(): string {
 
 function resolveEmailProvider(): 'resend' | 'smtp' {
   const raw = (process.env.EMAIL_PROVIDER || '').toLowerCase().trim();
-  if (raw === 'smtp') return 'smtp';
-  if (raw === 'resend') return 'resend';
+  const hasSmtp = Boolean((process.env.SMTP_HOST || '').trim());
+  const hasResend = Boolean((process.env.RESEND_API_KEY || '').trim());
 
-  // Auto-detect when EMAIL_PROVIDER is omitted
-  if ((process.env.RESEND_API_KEY || '').trim()) return 'resend';
-  if ((process.env.SMTP_HOST || '').trim()) return 'smtp';
+  if (raw === 'resend') return 'resend';
+  if (raw === 'smtp') return 'smtp';
+  // Treat named SMTP providers (e.g. "Brevo", "Gmail", "Zoho") as SMTP when SMTP_HOST is set
+  if (raw && hasSmtp) return 'smtp';
+
+  // Auto-detect when EMAIL_PROVIDER is omitted: prefer complete SMTP config if present
+  if (hasSmtp && (process.env.SMTP_USER || '').trim() && (process.env.SMTP_PASS || '').trim()) {
+    return 'smtp';
+  }
+  if (hasResend) return 'resend';
+  if (hasSmtp) return 'smtp';
   return 'resend';
 }
 

@@ -132,7 +132,7 @@ export function RfqCustomerStep({ value, errors, files, onFilesChange, onChange 
               label="Code"
               required
               value={
-                dialCodeOptions.find((o) => o.label.startsWith(value.countryCode))?.value || 'OM-+968'
+                dialCodeOptions.find((o) => o.label.split(' ')[0] === value.countryCode)?.value || 'OM-+968'
               }
               options={dialCodeOptions}
               onChange={(val) => {

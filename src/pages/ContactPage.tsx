@@ -343,7 +343,7 @@ export default function ContactPage() {
                             label="Code"
                             required
                             value={
-                              dialCodeOptions.find((opt) => opt.sublabel && opt.label.startsWith(field.value))?.value ||
+                              dialCodeOptions.find((opt) => opt.sublabel && opt.label.split(' ')[0] === field.value)?.value ||
                               'OM-+968'
                             }
                             options={dialCodeOptions}

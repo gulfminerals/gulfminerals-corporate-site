@@ -7,7 +7,7 @@ import { IdempotencyStore } from '../server/utils/idempotency';
 import { matchesMagicBytes } from '../server/utils/fileGuard';
 import { escapeHtml } from '../server/utils/escapeHtml';
 import { createApiRouter } from '../server/routes/api';
-import { EmailService, classifyEmailError, type OutboundEmail } from '../server/services/emailService';
+import { EmailService, classifyEmailError, parseRecipients, type OutboundEmail } from '../server/services/emailService';
 import { loadConfig, type ServerConfig } from '../server/config/env';
 
 const baseConfig: ServerConfig = {
@@ -218,6 +218,13 @@ test('POST /api/contact returns 502 when internal email fails', async () => {
   }
 });
 
+test('parseRecipients splits comma-separated recipient addresses cleanly', () => {
+  assert.deepEqual(
+    parseRecipients('terraaxis.net@gmail.com, info@gulfminerals.net , '),
+    ['terraaxis.net@gmail.com', 'info@gulfminerals.net'],
+  );
+});
+
 test('classifyEmailError treats auth and 5xx SMTP rejections as non-retryable', () => {
   assert.deepEqual(classifyEmailError({ code: 'EAUTH', responseCode: 535 }), {
     code: 'EAUTH',
@@ -264,10 +271,144 @@ test('loadConfig auto-detects SMTP provider and forces TLS on port 465', () => {
     assert.equal(cfg.smtpPort, 465);
     assert.equal(cfg.smtpSecure, true);
     assert.equal(cfg.emailFrom, 'noreply@example.com');
+
+    // Named SMTP provider (e.g. "Brevo") with a leftover RESEND_API_KEY should still select SMTP
+    process.env.EMAIL_PROVIDER = 'Brevo';
+    process.env.RESEND_API_KEY = 're_leftover';
+    const brevoCfg = loadConfig();
+    assert.equal(brevoCfg.emailProvider, 'smtp');
   } finally {
     for (const [k, v] of Object.entries(prev)) {
       if (v === undefined) delete process.env[k];
       else process.env[k] = v;
     }
+  }
+});
+
+test('POST /api/quotation succeeds for Minerals, China Sourcing, and Other flows with attachments', async () => {
+  const mock = new MockEmailService('ok');
+  const srv = await startTestApp(mock);
+  try {
+    const baseCustomer = {
+      customerType: 'Business',
+      fullName: 'Khalid Al Riyami',
+      companyName: 'Sohar Industrial LLC',
+      email: 'khalid@example.com',
+      countryCode: '+968',
+      mobileNumber: '91234567',
+      country: 'Oman',
+      city: 'Sohar',
+      preferredContactMethod: 'Email',
+      remarks: '',
+      privacyConsent: true,
+    };
+
+    // 1. Minerals RFQ with PDF attachment
+    const f1 = new FormData();
+    f1.append(
+      'payload',
+      JSON.stringify({
+        requirementType: 'minerals',
+        minerals: {
+          lines: [
+            {
+              id: 'm1',
+              product: 'Sulphur',
+              grade: 'Standard Requirement',
+              quantity: 500,
+              unit: 'Metric Tonnes',
+              packaging: 'Jumbo Bags',
+              purchaseFrequency: 'Monthly',
+              requiredDelivery: '30 Days',
+              certificates: 'Required',
+            },
+          ],
+          shipping: {
+            destinationCountry: 'Oman',
+            destinationCity: 'Sohar',
+            destinationPort: 'Port of Sohar',
+            preferredOrigin: 'Supplier Recommendation',
+            preferredFreight: 'Sea',
+            commercialTerm: 'CIF',
+            namedPlace: 'Sohar',
+          },
+        },
+        customer: baseCustomer,
+        website: '',
+        formStartedAt: Date.now() - 4000,
+      }),
+    );
+    f1.append('files', new Blob([Buffer.from('%PDF-1.7\nspec')], { type: 'application/pdf' }), 'spec.pdf');
+
+    const r1 = await fetch(`${srv.baseUrl}/api/quotation`, { method: 'POST', body: f1 });
+    assert.equal(r1.status, 200);
+    const j1 = (await r1.json()) as { ok: boolean; reference: string; ackSent: boolean };
+    assert.equal(j1.ok, true);
+    assert.equal(j1.ackSent, true);
+    assert.match(j1.reference, /^GMI-RFQ-/);
+    assert.equal(mock.sent[0]?.attachments?.length, 1);
+
+    // 2. China Sourcing RFQ with custom currency & requiredDate
+    const f2 = new FormData();
+    f2.append(
+      'payload',
+      JSON.stringify({
+        requirementType: 'china-sourcing',
+        chinaSourcing: {
+          categories: ['Industrial Machinery'],
+          lines: [
+            {
+              id: 'c1',
+              productName: 'Crusher Spare Parts',
+              quantity: 2,
+              unit: 'Containers',
+              customisation: 'Yes',
+              sampleRequired: 'No',
+              targetBudget: '25000',
+              currency: 'Other',
+              currencyOther: 'OMR',
+            },
+          ],
+          delivery: {
+            destinationCountry: 'Oman',
+            destinationCity: 'Sohar',
+            preferredShippingMethod: 'Sea',
+            requiredDate: '2027-02-15',
+            purchaseFrequency: 'One-Time',
+          },
+        },
+        customer: baseCustomer,
+        website: '',
+        formStartedAt: Date.now() - 4000,
+      }),
+    );
+    const r2 = await fetch(`${srv.baseUrl}/api/quotation`, { method: 'POST', body: f2 });
+    assert.equal(r2.status, 200);
+    const chinaInternalEmail = mock.sent[2];
+    assert.ok(chinaInternalEmail.text.includes('25000 OMR'));
+    assert.ok(chinaInternalEmail.text.includes('2027-02-15'));
+
+    // 3. Other Business Requirement RFQ
+    const f3 = new FormData();
+    f3.append(
+      'payload',
+      JSON.stringify({
+        requirementType: 'other',
+        otherRequirement: {
+          enquiryCategory: 'Strategic Supply Partnership',
+          subject: 'Annual procurement partner',
+          description: 'Looking for long-term mineral logistics and supply coordination.',
+          location: 'Sohar, Oman',
+          expectedTimeline: '60 Days',
+        },
+        customer: baseCustomer,
+        website: '',
+        formStartedAt: Date.now() - 4000,
+      }),
+    );
+    const r3 = await fetch(`${srv.baseUrl}/api/quotation`, { method: 'POST', body: f3 });
+    assert.equal(r3.status, 200);
+  } finally {
+    await srv.close();
   }
 });

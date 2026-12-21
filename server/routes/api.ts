@@ -378,15 +378,19 @@ export function createApiRouter(config: ServerConfig, customEmailService?: Email
           value: `${data.chinaSourcing.categories.join(', ')}${data.chinaSourcing.otherCategoryText ? ` (${data.chinaSourcing.otherCategoryText})` : ''}`,
         });
         data.chinaSourcing.lines.forEach((line, idx) => {
+          const budgetCurrency = line.currency === 'Other' ? line.currencyOther || 'Other' : line.currency;
           detailRows.push({
             label: `Item ${idx + 1}`,
-            value: `${line.productName} · ${line.quantity} ${line.unit === 'Other' ? line.unitOther : line.unit} · Customisation: ${line.customisation} · Sample: ${line.sampleRequired}${line.preferredBrand ? ` · Brand: ${line.preferredBrand}` : ''}${line.targetBudget ? ` · Budget: ${line.targetBudget} ${line.currency}` : ''}${line.referenceUrl ? ` · Ref: ${line.referenceUrl}` : ''}`,
+            value: `${line.productName} · ${line.quantity} ${line.unit === 'Other' ? line.unitOther : line.unit} · Customisation: ${line.customisation} · Sample: ${line.sampleRequired}${line.preferredBrand ? ` · Brand: ${line.preferredBrand}` : ''}${line.targetBudget ? ` · Budget: ${line.targetBudget} ${budgetCurrency}` : ''}${line.referenceUrl ? ` · Ref: ${line.referenceUrl}` : ''}`,
           });
         });
         const d = data.chinaSourcing.delivery;
         detailRows.push({ label: 'Destination', value: `${d.destinationCity}, ${d.destinationCountry}` });
         detailRows.push({ label: 'Shipping Method', value: d.preferredShippingMethod });
         detailRows.push({ label: 'Frequency', value: d.purchaseFrequency });
+        if (d.requiredDate) {
+          detailRows.push({ label: 'Required Delivery Date', value: d.requiredDate });
+        }
         if (d.additionalRequirements) {
           detailRows.push({ label: 'Additional Requirements', value: d.additionalRequirements });
         }

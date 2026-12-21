@@ -2,15 +2,15 @@ import express, { type Request, type Response } from 'express';
 import multer from 'multer';
 import { rateLimit } from 'express-rate-limit';
 import { ZodError } from 'zod';
-import { contactPayloadSchema, quotationPayloadSchema } from '../../src/validations/forms';
-import { UPLOAD_RULES } from '../../src/data/quotationOptions';
-import type { ServerConfig } from '../config/env';
-import { formatMuscatDateTime, generateEnquiryReference } from '../utils/reference';
-import { IdempotencyStore } from '../utils/idempotency';
-import { validateUploadedFiles } from '../utils/fileGuard';
-import { sanitizeSubjectPart } from '../utils/escapeHtml';
-import { buildCustomerAckEmail, buildInternalEnquiryEmail, type EmailRow } from '../templates/emailTemplates';
-import { EmailService, classifyEmailError, isEmailProviderConfigured } from '../services/emailService';
+import { contactPayloadSchema, quotationPayloadSchema } from '../../src/validations/forms.js';
+import { UPLOAD_RULES } from '../../src/data/quotationOptions.js';
+import type { ServerConfig } from '../config/env.js';
+import { formatMuscatDateTime, generateEnquiryReference } from '../utils/reference.js';
+import { IdempotencyStore } from '../utils/idempotency.js';
+import { validateUploadedFiles } from '../utils/fileGuard.js';
+import { sanitizeSubjectPart } from '../utils/escapeHtml.js';
+import { buildCustomerAckEmail, buildInternalEnquiryEmail, type EmailRow } from '../templates/emailTemplates.js';
+import { EmailService, classifyEmailError, isEmailProviderConfigured } from '../services/emailService.js';
 
 interface StoredResult {
   status: number;

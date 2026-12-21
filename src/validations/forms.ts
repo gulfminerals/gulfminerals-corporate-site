@@ -20,7 +20,7 @@ import {
   ALL_COMMERCIAL_TERMS,
   getCommercialTermsForFreight,
   getPackagingOptionsForProduct,
-} from '../data/quotationOptions';
+} from '../data/quotationOptions.js';
 
 const optionalSafeUrlSchema = z
   .string()

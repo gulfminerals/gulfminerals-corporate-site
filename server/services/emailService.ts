@@ -1,8 +1,8 @@
 import { Resend } from 'resend';
 import nodemailer, { type Transporter } from 'nodemailer';
-import type { ServerConfig } from '../config/env';
-import type { ValidatedAttachment } from '../utils/fileGuard';
-import type { RenderedEmail } from '../templates/emailTemplates';
+import type { ServerConfig } from '../config/env.js';
+import type { ValidatedAttachment } from '../utils/fileGuard.js';
+import type { RenderedEmail } from '../templates/emailTemplates.js';
 
 export interface OutboundEmail extends RenderedEmail {
   to: string;

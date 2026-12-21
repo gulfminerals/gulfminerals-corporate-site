@@ -2,11 +2,11 @@ import express, { type Request, type Response, type NextFunction } from 'express
 import helmet from 'helmet';
 import cors from 'cors';
 import compression from 'compression';
-import type { ServerConfig } from './config/env';
-import { createApiRouter } from './routes/api';
-import { escapeHtml } from './utils/escapeHtml';
-import { routeSeoMap } from '../src/data/siteContent';
-import { products } from '../src/data/products';
+import type { ServerConfig } from './config/env.js';
+import { createApiRouter } from './routes/api.js';
+import { escapeHtml } from './utils/escapeHtml.js';
+import { routeSeoMap } from '../src/data/siteContent.js';
+import { products } from '../src/data/products.js';
 
 export function createBaseApp(config: ServerConfig) {
   const app = express();

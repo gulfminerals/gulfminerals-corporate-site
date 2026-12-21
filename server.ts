@@ -2,11 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import { loadConfig } from './server/config/env';
-import { createBaseApp, attachErrorHandler } from './server/app';
-import { escapeHtml } from './server/utils/escapeHtml';
-import { routeSeoMap } from './src/data/siteContent';
-import { products } from './src/data/products';
+import { loadConfig } from './server/config/env.js';
+import { createBaseApp, attachErrorHandler } from './server/app.js';
+import { escapeHtml } from './server/utils/escapeHtml.js';
+import { routeSeoMap } from './src/data/siteContent.js';
+import { products } from './src/data/products.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

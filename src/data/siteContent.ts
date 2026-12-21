@@ -1,4 +1,4 @@
-import { companyConfig } from '../config/company';
+import { companyConfig } from '../config/company.js';
 
 export interface HeroSlide {
   id: string;

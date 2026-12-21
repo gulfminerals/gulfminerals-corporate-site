@@ -239,6 +239,7 @@ export function createApiRouter(config: ServerConfig, customEmailService?: Email
 
       // Send customer acknowledgement only after internal delivery succeeded
       let ackSent = true;
+      let ackErrorInfo: ReturnType<typeof classifyEmailError> | undefined;
       try {
         const ackEmail = buildCustomerAckEmail({
           customerName: data.fullName,
@@ -250,12 +251,13 @@ export function createApiRouter(config: ServerConfig, customEmailService?: Email
           groupSiteUrl: config.groupSiteUrl,
           siteUrl: config.siteUrl,
         });
-        await emailService.sendSingle({
+        await emailService.sendWithRetry({
           to: data.email,
           ...ackEmail,
         });
-      } catch {
+      } catch (ackErr) {
         ackSent = false;
+        ackErrorInfo = classifyEmailError(ackErr);
       }
 
       const resultBody = { ok: true, reference, ackSent };
@@ -269,6 +271,7 @@ export function createApiRouter(config: ServerConfig, customEmailService?: Email
         status: 200,
         durationMs: Date.now() - started,
         note: ackSent ? 'delivered' : 'delivered_ack_failed',
+        ...(ackErrorInfo ? { errorCode: ackErrorInfo.code, responseCode: ackErrorInfo.responseCode } : {}),
       });
 
       res.status(200).json(resultBody);
@@ -455,6 +458,7 @@ export function createApiRouter(config: ServerConfig, customEmailService?: Email
       }
 
       let ackSent = true;
+      let ackErrorInfo: ReturnType<typeof classifyEmailError> | undefined;
       try {
         const ackEmail = buildCustomerAckEmail({
           customerName: data.customer.fullName,
@@ -466,12 +470,13 @@ export function createApiRouter(config: ServerConfig, customEmailService?: Email
           groupSiteUrl: config.groupSiteUrl,
           siteUrl: config.siteUrl,
         });
-        await emailService.sendSingle({
+        await emailService.sendWithRetry({
           to: data.customer.email,
           ...ackEmail,
         });
-      } catch {
+      } catch (ackErr) {
         ackSent = false;
+        ackErrorInfo = classifyEmailError(ackErr);
       }
 
       const resultBody = { ok: true, reference, ackSent };
@@ -485,6 +490,7 @@ export function createApiRouter(config: ServerConfig, customEmailService?: Email
         status: 200,
         durationMs: Date.now() - started,
         note: ackSent ? 'delivered' : 'delivered_ack_failed',
+        ...(ackErrorInfo ? { errorCode: ackErrorInfo.code, responseCode: ackErrorInfo.responseCode } : {}),
       });
 
       res.status(200).json(resultBody);

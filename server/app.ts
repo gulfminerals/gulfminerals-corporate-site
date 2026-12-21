@@ -79,17 +79,27 @@ export function createBaseApp(config: ServerConfig) {
     });
   });
 
+  function resolveRequestBaseUrl(req: Request): string {
+    const rawHost = (req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim();
+    if (rawHost) {
+      const rawProto = (req.get('x-forwarded-proto') || req.protocol || 'https').split(',')[0].trim();
+      const proto = rawProto === 'http' || rawProto === 'https' ? rawProto : 'https';
+      return `${proto}://${rawHost}`;
+    }
+    return config.siteUrl || 'https://gulfminerals.net';
+  }
+
   // Dynamic robots.txt & sitemap.xml from route & product data
-  app.get('/robots.txt', (_req: Request, res: Response) => {
-    const base = config.siteUrl || '';
+  app.get('/robots.txt', (req: Request, res: Response) => {
+    const base = resolveRequestBaseUrl(req);
     const body = ['User-agent: *', 'Allow: /', base ? `Sitemap: ${base}/sitemap.xml` : '']
       .filter(Boolean)
       .join('\n');
     res.type('text/plain').send(body);
   });
 
-  app.get('/sitemap.xml', (_req: Request, res: Response) => {
-    const base = config.siteUrl || 'https://gulfminerals.net';
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
+    const base = resolveRequestBaseUrl(req);
     const staticPaths = Object.keys(routeSeoMap);
     const productPaths = products.map((p) => `/products/${p.slug}`);
     const allPaths = [...staticPaths, ...productPaths];
